@@ -195,7 +195,8 @@ html.lenis, html.lenis body { height: auto; }
 .story-copy p { margin-top: 18px; max-width: 44ch; font-size: 1.1875rem; }
 .journey { width: 100%; max-width: 520px; justify-self: center; overflow: visible; }
 .journey-line { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 0.0001 0.028; }
-.journey-mask { fill: none; stroke: #fff; stroke-width: 16; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.journey-dots circle { fill: var(--ink); }
+.journey-marker { fill: var(--red); stroke: var(--ink); stroke-width: 3; }
 .journey-start { fill: var(--ink); }
 .journey-end circle { fill: var(--red); stroke: var(--ink); stroke-width: 3; }
 .journey-label { font: 800 17px var(--body); fill: var(--ink); }

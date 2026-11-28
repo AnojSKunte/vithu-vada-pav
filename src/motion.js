@@ -118,14 +118,59 @@
     .to('.steam', { autoAlpha: 1, duration: 0.8 }, 7.8)
     .to({}, { duration: 1.2 }, 8.5);
 
-  // Our story: the dotted line from Mumbai draws itself, then the two Hyderabad pins arrive
+  // Our story: a red marker travels the route from Mumbai and lays the dotted line behind it, dot by dot; then the
+  // two Hyderabad pins and their names arrive. It plays in time once the map is in view (not scrubbed), so a fast
+  // scroll or the "Our story" link still shows the journey as motion. Scrolling back above the map resets it.
+  // The dots are real circles placed along the path: a masked, dash-offset reveal left the whole line showing.
   const journey = $('.journey');
   if (journey) {
-    gsap.set('.journey-mask', { strokeDashoffset: 1 });
+    const NS = 'http://www.w3.org/2000/svg';
+    const route = journey.querySelector('.journey-line');
+    const length = route.getTotalLength();
+    const step = 0.0281 * length; // the still line's spacing: stroke-dasharray 0.0001 0.028 of pathLength 1
+    const grow = step * 1.6; // each dot grows to full size over this distance behind the marker
+    const layer = document.createElementNS(NS, 'g');
+    layer.setAttribute('class', 'journey-dots');
+    const dots = [];
+    for (let at = 0; at <= length; at += step) {
+      const p = route.getPointAtLength(at);
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', p.x.toFixed(2));
+      c.setAttribute('cy', p.y.toFixed(2));
+      c.setAttribute('r', '0');
+      layer.append(c);
+      dots.push({ c, at });
+    }
+    const marker = document.createElementNS(NS, 'circle');
+    marker.setAttribute('class', 'journey-marker');
+    marker.setAttribute('r', '7');
+    route.after(layer, marker); // under the Mumbai dot and the pins
+    route.style.visibility = 'hidden';
+
+    const pop = gsap.parseEase('back.out(3)');
+    const trip = { at: 0 };
+    const draw = () => {
+      const p = route.getPointAtLength(Math.min(trip.at, length));
+      marker.setAttribute('cx', p.x.toFixed(2));
+      marker.setAttribute('cy', p.y.toFixed(2));
+      for (const d of dots) d.c.setAttribute('r', (2 * pop(gsap.utils.clamp(0, 1, (trip.at - d.at) / grow))).toFixed(2));
+    };
     gsap.set('.journey-end circle', { scale: 0, autoAlpha: 0, transformOrigin: '50% 50%' });
-    gsap.timeline({ scrollTrigger: { trigger: journey, start: 'top 80%', end: 'bottom 55%', scrub: 0.6 } })
-      .to('.journey-mask', { strokeDashoffset: 0, ease: 'none', duration: 1 })
-      .to('.journey-end circle', { scale: 1, autoAlpha: 1, stagger: 0.08, ease: 'back.out(2.5)', duration: 0.25 }, 0.9);
+    gsap.set('.journey-end text', { autoAlpha: 0, y: 10 });
+    draw();
+
+    const travel = 2.6;
+    const trail = gsap.timeline({ paused: true })
+      .to('.journey-start', { scale: 1.3, transformOrigin: '50% 50%', duration: 0.2, yoyo: true, repeat: 1, ease: 'power1.inOut' }, 0)
+      .to(trip, { at: length + grow, duration: travel, ease: 'sine.inOut', onUpdate: draw }, 0.15)
+      .to('.journey-end circle', { scale: 1, autoAlpha: 1, stagger: 0.15, duration: 0.45, ease: 'back.out(2.5)' }, travel - 0.15)
+      .to(marker, { autoAlpha: 0, duration: 0.3 }, travel)
+      .to('.journey-end text', { autoAlpha: 1, y: 0, stagger: 0.15, duration: 0.35, ease: 'power2.out' }, travel);
+    ScrollTrigger.create({
+      trigger: journey, start: 'center 75%',
+      onEnter: () => trail.restart(),
+      onLeaveBack: () => { trail.pause(0); draw(); },
+    });
   }
 
   // Fonts change the copy's height; re-measure the pin once they are in

@@ -15,8 +15,9 @@ Live preview: https://anojskunte.github.io/vithu-vada-pav/
 
    It ends on the shop's tagline, "All the way from Mumbai".
 2. **Proof:** the Zomato award and the card's claims, on a black strip.
-3. **Our story:** what the shop brings to Hyderabad and its two outlets. A dotted line draws from Mumbai to Kondapur and
-   HITEC City as it comes into view.
+3. **Our story:** what the shop brings to Hyderabad and its two outlets. When the map comes into view, a red marker
+   travels from Mumbai and lays the dotted route behind it; the Kondapur and HITEC City pins pop in as it arrives.
+   It plays in time (about 2.5 s), not with the scroll, so a fast scroll still shows the motion.
 4. **The menu:** four picks, then the full black board, with a WhatsApp order cart. Its send step can later be
    swapped for the shop's own order screen.
 5. **Office orders, outlets, questions, footer.**
