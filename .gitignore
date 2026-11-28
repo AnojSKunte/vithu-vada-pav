@@ -3,3 +3,4 @@ dist/
 # Big generation originals stay on the laptop; the WebP copies next to them are enough to redo the cut-outs
 assets-src/**/*.png
 __pycache__/
+assets-src/ai/dishes/args/
