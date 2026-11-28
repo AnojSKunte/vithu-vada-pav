@@ -1,0 +1,207 @@
+// Builds the Vithu Vada Pav site into dist/ from src/ and src/data/*.json. No dependencies: `node build.mjs`.
+import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, readdirSync, statSync, existsSync, cpSync } from 'node:fs';
+import { join, dirname, basename } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = dirname(fileURLToPath(import.meta.url));
+const SRC = join(ROOT, 'src');
+const DIST = join(ROOT, 'dist');
+const site = JSON.parse(readFileSync(join(SRC, 'data', 'site.json'), 'utf8'));
+const menu = JSON.parse(readFileSync(join(SRC, 'data', 'menu.json'), 'utf8'));
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const abs = (path) => (site.siteUrl ? `${site.siteUrl.replace(/\/$/, '')}/${path.replace(/^\//, '')}` : path);
+const mapsUrl = (o) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.mapsQuery)}`;
+const digits = (s) => String(s || '').replace(/\D/g, '');
+
+const PHOTO_ALT = {
+  'vada-pav': 'A Mumbai vada pav on a plate with fried green chillies, green chutney and red chutney',
+  'cheese-vada-pav': 'Vada pav with fried green chillies and two chutneys',
+  'bhajiya-pav': 'Batata bhajiya pav with fried green chillies and chutneys',
+  'misal-pav': 'Misal pav with onion and lemon',
+  'misal-spread': 'Misal with pav, farsan, onion and lemon',
+  'pav-bhaji': 'Pav bhaji with buttered pav, onion and lemon',
+  'dahi-papdi-chaat': 'Dahi papdi chaat with sev and chutneys',
+  'bread-pakora': 'Bread pakora with fried green chillies',
+  'samosa-pav': 'Samosa pav with chutneys',
+  poha: 'A bowl of poha topped with sev',
+};
+
+// Every orderable item, by id (styled variants included)
+const allItems = new Map();
+for (const s of menu.sections) {
+  for (const st of s.styled?.styles ?? []) allItems.set(st.id, { ...st, section: s.id });
+  for (const it of s.items) allItems.set(it.id, { ...it, section: s.id });
+}
+const addAttrs = (it) => `data-add data-id="${esc(it.id)}" data-name="${esc(it.name)}" data-price="${it.price}"`;
+
+// The wordmark, redrawn in vector for the preview (replace with the owner's original artwork when we have it)
+const logo = (decorative) => `<svg class="logo" viewBox="0 0 300 140" ${decorative ? 'aria-hidden="true" focusable="false"' : `role="img" aria-label="${esc(site.name)}"`}>
+<path fill="#E8261A" d="M26 70 C40 56 90 44 160 40 C205 37 250 38 286 44 L270 48 L292 52 L262 56 L284 61 L256 64 L278 70 L246 74 C190 86 110 94 46 92 C34 91 24 88 30 84 L50 81 L18 78 L40 74 Z"/>
+<g class="logo-word"><path d="M58 62 Q63 80 71 97 Q79 80 86 62"/><path d="M101 68 V97"/><path d="M126 24 V97"/><path d="M156 24 V97 M156 74 Q166 62 177 66 Q184 70 184 80 V97"/><path d="M206 66 V86 Q208 98 219 97 Q231 96 232 85 V66 M232 85 Q234 99 248 97"/><path d="M112 64 H252"/></g>
+<circle cx="101" cy="52" r="5.2" fill="#000"/>
+<text class="logo-sub" x="146" y="128" text-anchor="middle">VADA PAV</text>
+<path fill="#2E8B3A" d="M254 118 C264 128 283 125 290 108 C292 103 297 103 296 109 C293 128 269 136 255 126 Z"/><path d="M291 108 q2 -7 7 -9" fill="none" stroke="#2E8B3A" stroke-width="3" stroke-linecap="round"/>
+</svg>`;
+
+const signature = menu.signature.map((s, i) => {
+  const it = allItems.get(s.id);
+  if (!it) throw new Error(`signature item "${s.id}" is not on the menu`);
+  const add = `<button class="btn btn-ink btn-small" type="button" ${addAttrs(it)}>Add to order</button>`;
+  const price = `<span class="price"><span class="rs">₹</span>${it.price}</span>`;
+  if (s.devanagari) {
+    return `<article class="pick pick-type"><span class="dev" lang="mr" aria-hidden="true">${esc(s.devanagari)}</span>
+<p class="pick-name"><span>${esc(it.name)}</span>${price}</p><p>${esc(s.blurb)}</p><span class="badge">Only at Kondapur</span>${add}</article>`;
+  }
+  return `<article class="pick${i === 0 ? ' pick-big' : ''}"><img src="img/${esc(s.photo)}.webp" width="480" height="320" alt="${esc(PHOTO_ALT[s.photo] ?? it.name)}"${i === 0 ? '' : ' loading="lazy"'} decoding="async">
+<p class="pick-name"><span>${esc(it.name)}</span>${price}</p><p>${esc(s.blurb)}</p>${add}</article>`;
+}).join('\n');
+
+const chips = menu.sections.map((s) => `<a class="chip" href="#m-${esc(s.id)}">${esc(s.name)}</a>`).join('');
+
+const menuSections = menu.sections.map((s) => {
+  const photo = s.photo ? `<figure class="section-photo"><img src="img/${esc(s.photo)}.webp" width="480" height="320" alt="${esc(PHOTO_ALT[s.photo] ?? s.name)}" loading="lazy" decoding="async"></figure>` : '';
+  const styled = s.styled ? `<div class="styled"><p class="styled-name">${esc(s.styled.base)}<span>Pick your style. Tap to add.</span></p>
+<ul class="styles">${s.styled.styles.map((st) => `<li><button class="style-btn" type="button" ${addAttrs(st)} aria-label="Add ${esc(st.name)}, ${st.price} rupees"><span>${esc(st.style)}</span><b>${st.price}</b></button></li>`).join('')}</ul></div>` : '';
+  const items = s.items.length ? `<ul class="items">${s.items.map((it) => `<li><button class="item-btn" type="button" ${addAttrs(it)} aria-label="Add ${esc(it.name)}${it.detail ? `, ${esc(it.detail)}` : ''}, ${it.price} rupees"><span class="item-name">${esc(it.name)}${it.detail ? `<small>${esc(it.detail)}</small>` : ''}</span><span class="item-price">${it.price}</span><span class="plus" aria-hidden="true">+</span></button></li>`).join('')}</ul>` : '';
+  return `<section class="menu-section" id="m-${esc(s.id)}" aria-labelledby="h-${esc(s.id)}">
+<div class="section-head"><h3 class="pill" id="h-${esc(s.id)}">${esc(s.name)}</h3>${s.devanagari ? `<span class="dev" lang="mr" aria-hidden="true">${esc(s.devanagari)}</span>` : ''}</div>
+${photo}<div class="section-body">${styled}${items}</div></section>`;
+}).join('\n');
+
+const outletsHtml = site.outlets.map((o) => `<article class="outlet">
+<h3>${esc(o.name)}</h3>
+<p class="landmark">${esc(o.landmark)}</p>
+<address>${esc(o.street)}, ${esc(o.locality)}, ${esc(o.city)}, ${esc(o.region)} ${esc(o.postalCode)}</address>
+${o.note ? `<p class="note">${esc(o.note)}</p>` : ''}
+<div class="outlet-actions"><a class="btn btn-ink btn-small" href="${esc(mapsUrl(o))}" target="_blank" rel="noopener">Directions</a>${o.phone ? `<a class="btn btn-line btn-small" href="tel:+${digits(o.phone)}">Call</a>` : ''}${o.whatsapp ? `<a class="btn btn-line btn-small" href="https://wa.me/${digits(o.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}</div>
+<p class="hours">Opening hours: <a href="${esc(mapsUrl(o))}" target="_blank" rel="noopener">see today’s hours on Google Maps</a></p>
+</article>`).join('\n');
+
+// FAQ: answer first, built from the same facts as the page (also used in the structured data)
+const vp = menu.sections.find((s) => s.id === 'vada-pav').styled.styles;
+const priceOf = (id) => allItems.get(id)?.price;
+const [ko, hc] = site.outlets;
+const faqs = [
+  { q: `Where are ${site.name}’s outlets?`, a: `Two outlets in Hyderabad: ${ko.name} (${ko.landmark}) and ${hc.name} (${hc.landmark}).` },
+  { q: 'How much is a vada pav?', a: `A Mumbai Vada Pav is ₹${vp[0].price}. ${vp.slice(1).map((v) => `${v.style} is ₹${v.price}`).join(', ')}.` },
+  { q: 'Where can I get dabeli?', a: `Only at the ${ko.name} outlet, for ₹${priceOf('dabeli')}. It’s our most requested item.` },
+  { q: 'Can I order on WhatsApp?', a: 'Yes. Add items from the menu, pick your outlet and tap “Send order on WhatsApp”. Your order arrives typed out, item by item.' },
+  { q: 'Do you take office and party orders?', a: 'Yes. Fill in the office order form with the date and the number of people, and we’ll call you back with a plan and a price.' },
+  ...(site.claims.length ? [{ q: 'Do you use palm oil?', a: `No. ${site.claims.join(', ')}.` }] : []),
+  ...(site.award?.text ? [{ q: `Is ${site.name} on ${site.award.by}?`, a: `Yes. ${site.award.by} named ${site.name} one of the ${site.award.text}${site.award.year ? ` (${site.award.year})` : ''}.` }] : []),
+];
+const faqHtml = faqs.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('\n');
+
+// Structured data: the brand, one FastFoodRestaurant per outlet, the full menu with prices, the FAQ
+const id = (frag) => abs(`#${frag}`);
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': id('org'), name: site.name, slogan: site.tagline, ...(site.siteUrl && { url: site.siteUrl }),
+      ...(site.award?.text && { award: `${site.award.by}: ${site.award.text}${site.award.year ? ` (${site.award.year})` : ''}` }),
+      sameAs: Object.values(site.links).filter(Boolean) },
+    ...site.outlets.map((o) => ({
+      '@type': 'FastFoodRestaurant', '@id': id(o.id), name: `${site.name}, ${o.name}`, parentOrganization: { '@id': id('org') },
+      address: { '@type': 'PostalAddress', streetAddress: o.street, addressLocality: `${o.locality}, ${o.city}`, addressRegion: o.region, postalCode: o.postalCode, addressCountry: 'IN' },
+      servesCuisine: ['Mumbai street food', 'Maharashtrian', 'Indian'], priceRange: '₹', hasMenu: { '@id': id('menu') },
+      image: abs('img/vada-pav.webp'), ...(o.phone && { telephone: `+${digits(o.phone)}` }), ...(site.siteUrl && { url: site.siteUrl }),
+    })),
+    { '@type': 'Menu', '@id': id('menu'), name: `${site.name} menu`, inLanguage: 'en-IN',
+      hasMenuSection: menu.sections.map((s) => ({ '@type': 'MenuSection', name: s.name,
+        hasMenuItem: [...(s.styled?.styles ?? []), ...s.items].map((it) => ({ '@type': 'MenuItem', name: it.name, ...(it.detail && { description: it.detail }),
+          offers: { '@type': 'Offer', price: String(it.price), priceCurrency: 'INR' } })) })) },
+    { '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ],
+};
+
+const links = [['zomato', 'Zomato'], ['swiggy', 'Swiggy'], ['instagram', 'Instagram']].filter(([k]) => site.links[k]);
+const footerLinks = links.length
+  ? links.map(([k, label]) => `<a href="${esc(site.links[k])}" target="_blank" rel="noopener">${label}</a>`).join('')
+  : '<a href="#menu">Menu</a><a href="#office">Office orders</a><a href="#outlets">Outlets</a><a href="#faq">Questions</a>';
+
+const vars = {
+  title: `${site.name} | Mumbai Vada Pav in Kondapur & HITEC City`,
+  description: 'Mumbai-style vada pav, misal, pav bhaji, chaat and masala tea in Hyderabad. Outlets in Kondapur and HITEC City. Order on WhatsApp or plan an office order.',
+  canonical: site.siteUrl ? `<link rel="canonical" href="${esc(site.siteUrl)}">` : '',
+  ogImage: abs('img/og-image.jpg'),
+  name: esc(site.name),
+  tagline: esc(site.tagline),
+  line: esc(site.line),
+  year: String(new Date().getFullYear()),
+  previewRibbon: site.preview ? `<div class="preview-ribbon" role="note">${esc(site.previewNote)}</div>` : '',
+  logo: '',
+  award: site.award?.text ? `<p class="award"><strong>${esc(site.award.by)}</strong>${esc(site.award.text)}${site.award.year ? ` <span class="year">(${esc(site.award.year)})</span>` : ''}</p>` : '',
+  claims: site.claims.map((c) => `<li>${esc(c)}</li>`).join(''),
+  signature, chips, menuSections, outlets: outletsHtml, faq: faqHtml,
+  outletOptions: site.outlets.map((o) => `<option value="${esc(o.id)}">${esc(o.name)}</option>`).join(''),
+  outletRadios: site.outlets.map((o) => `<label><input type="radio" name="outlet" value="${esc(o.id)}"><span>${esc(o.name)}</span></label>`).join(''),
+  footerOutlets: site.outlets.map((o) => `<p><strong>${esc(o.name)}</strong>${esc(o.landmark)}</p>`).join(''),
+  footerLinks,
+  fssai: site.fssai ? `. FSSAI licence no. ${esc(site.fssai)}` : '',
+  jsonld: JSON.stringify(jsonld).replace(/</g, '\\u003c'),
+  siteData: JSON.stringify({ name: site.name, outlets: site.outlets.map(({ id: oid, name, whatsapp }) => ({ id: oid, name, whatsapp })) }).replace(/</g, '\\u003c'),
+};
+
+let html = readFileSync(join(SRC, 'index.html'), 'utf8');
+// The header logo is decorative (its link carries the name); the footer one is labelled
+html = html.replace('<a class="brand" href="#top" aria-label="{{name}}, back to top">{{logo}}</a>', `<a class="brand" href="#top" aria-label="{{name}}, back to top">${logo(true)}</a>`);
+html = html.replace('<div class="footer-logo">{{logo}}</div>', `<div class="footer-logo">${logo(false)}</div>`);
+html = html.replace(/\{\{(\w+)\}\}/g, (m, k) => {
+  if (!(k in vars)) throw new Error(`index.html uses {{${k}}} but build.mjs has no value for it`);
+  return vars[k];
+});
+
+// Write dist/
+rmSync(DIST, { recursive: true, force: true });
+mkdirSync(join(DIST, 'img'), { recursive: true });
+mkdirSync(join(DIST, 'fonts'), { recursive: true });
+// A preview must not be indexed: noindex on the page and a closed robots.txt until the owner approves the launch
+if (site.preview) html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex, nofollow">');
+writeFileSync(join(DIST, 'index.html'), html);
+for (const f of ['styles.css', 'app.js']) copyFileSync(join(SRC, f), join(DIST, f));
+for (const f of readdirSync(join(SRC, 'img'))) copyFileSync(join(SRC, 'img', f), join(DIST, 'img', f));
+const FONTS = [
+  ['yatra-one', 'yatra-one-latin-400-normal.woff2'], ['yatra-one', 'yatra-one-devanagari-400-normal.woff2'],
+  ['mukta', 'mukta-latin-400-normal.woff2'], ['mukta', 'mukta-latin-600-normal.woff2'], ['mukta', 'mukta-latin-800-normal.woff2'],
+];
+for (const [pkg, f] of FONTS) copyFileSync(join(ROOT, 'node_modules', '@fontsource', pkg, 'files', f), join(DIST, 'fonts', f));
+writeFileSync(join(DIST, 'favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#FFB400"/><path fill="#E8261A" d="M6 34 C14 24 36 20 58 22 L52 27 L60 31 L50 34 L58 39 C40 46 20 47 8 44 Z"/><path d="M18 22 Q23 36 29 46 Q35 36 40 22" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>\n`);
+writeFileSync(join(DIST, 'robots.txt'), site.preview ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n${site.siteUrl ? `Sitemap: ${abs('sitemap.xml')}\n` : ''}`);
+if (site.siteUrl) writeFileSync(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${esc(site.siteUrl)}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url></urlset>\n`);
+// Cloudflare Pages caching rules
+writeFileSync(join(DIST, '_headers'), '/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=2592000\n/*.html\n  Cache-Control: public, max-age=0, must-revalidate\n');
+
+// Reference pages for Anoj's approval, each served at /<folder>/ with the motion libraries and fonts it uses.
+// Rejected references move to archive/ and are no longer built.
+for (const ref of ['ref2']) {
+  const from = join(ROOT, ref);
+  if (!existsSync(from)) continue;
+  const out = join(DIST, ref);
+  cpSync(from, out, { recursive: true });
+  mkdirSync(join(out, 'vendor'), { recursive: true });
+  mkdirSync(join(out, 'fonts'), { recursive: true });
+  for (const f of ['gsap/dist/gsap.min.js', 'gsap/dist/ScrollTrigger.min.js', 'lenis/dist/lenis.min.js']) {
+    copyFileSync(join(ROOT, 'node_modules', f), join(out, 'vendor', basename(f)));
+  }
+  for (const f of ['rozha-one-latin-400-normal.woff2', 'rozha-one-devanagari-400-normal.woff2']) {
+    copyFileSync(join(ROOT, 'node_modules', '@fontsource', 'rozha-one', 'files', f), join(out, 'fonts', f));
+  }
+  for (const f of ['latin-400', 'latin-600', 'latin-700', 'devanagari-400', 'devanagari-600']) {
+    copyFileSync(join(ROOT, 'node_modules', '@fontsource', 'mukta', 'files', `mukta-${f}-normal.woff2`), join(out, 'fonts', `mukta-${f}-normal.woff2`));
+  }
+}
+
+// Report
+const size = (p) => statSync(p).size;
+const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
+const files = walk(DIST);
+const kb = (n) => `${(n / 1024).toFixed(1)} KB`;
+console.log(`Built ${files.length} files into dist/ (${kb(files.reduce((a, f) => a + size(f), 0))} total)`);
+console.log(`  index.html ${kb(size(join(DIST, 'index.html')))} · styles.css ${kb(size(join(DIST, 'styles.css')))} · app.js ${kb(size(join(DIST, 'app.js')))} · fonts ${kb(walk(join(DIST, 'fonts')).reduce((a, f) => a + size(f), 0))}`);
+console.log(`  ${allItems.size} menu items · ${menu.sections.length} sections · ${site.outlets.length} outlets · preview ribbon ${site.preview ? 'on' : 'off'}`);
+const todo = [
+  !site.siteUrl && 'siteUrl (domain)', ...site.outlets.flatMap((o) => [!o.phone && `${o.name} phone`, !o.whatsapp && `${o.name} WhatsApp`]),
+  !site.fssai && 'FSSAI number', !site.award?.year && 'award year', ...menu.sections.flatMap((s) => s.items.filter((i) => i.check).map((i) => `check "${i.name}"`)),
+].filter(Boolean);
+if (todo.length) console.log(`  still to fill in: ${todo.join(', ')}`);

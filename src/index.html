@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+{{canonical}}
+<meta name="theme-color" content="#FFB400">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{name}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:image" content="{{ogImage}}">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/yatra-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/mukta-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">{{jsonld}}</script>
+</head>
+<body>
+<a class="skip" href="#menu">Skip to the menu</a>
+{{previewRibbon}}
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="{{name}}, back to top">{{logo}}</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="#menu">Menu</a>
+    <a href="#office">Office orders</a>
+    <a href="#outlets">Outlets</a>
+  </nav>
+  <a class="btn btn-ink btn-small" href="#menu">Order</a>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="hero-tag">{{tagline}}</p>
+      <h1 id="hero-title">Mumbai’s vada pav, now in Kondapur and <span class="nowrap">HITEC City.</span></h1>
+      <p class="hero-sub">Vada pav from ₹45, the way Mumbai eats it. Misal, pav bhaji, chaat and masala tea too.</p>
+      <div class="hero-actions">
+        <a class="btn btn-ink" href="#menu">See the menu</a>
+        <a class="btn btn-line" href="#outlets">Find an outlet</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <figure class="hero-photo">
+        <img src="img/vada-pav.webp" width="480" height="329" alt="A Mumbai vada pav on a plate with fried green chillies, green chutney and red chutney" fetchpriority="high">
+      </figure>
+      <svg class="journey" viewBox="0 0 400 150" role="img" aria-labelledby="journey-title">
+        <title id="journey-title">All the way from Mumbai to Kondapur and HITEC City, Hyderabad</title>
+        <defs>
+          <mask id="journey-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="150">
+            <path class="journey-mask" d="M30 40 C 120 10, 210 30, 250 70 S 330 130, 358 104" pathLength="1"/>
+          </mask>
+        </defs>
+        <path class="journey-line" d="M30 40 C 120 10, 210 30, 250 70 S 330 130, 358 104" mask="url(#journey-reveal)"/>
+        <circle class="journey-start" cx="30" cy="40" r="6"/>
+        <text class="journey-label" x="30" y="22" text-anchor="middle">Mumbai</text>
+        <g class="journey-end">
+          <circle cx="352" cy="100" r="7"/><circle cx="368" cy="110" r="7"/>
+          <text class="journey-label" x="360" y="140" text-anchor="middle">Hyderabad</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="proof" aria-label="Why people come back">
+    <div class="proof-inner">
+      {{award}}
+      <ul class="promises">{{claims}}</ul>
+    </div>
+  </section>
+
+  <section class="start" aria-labelledby="start-title">
+    <div class="wrap">
+      <h2 id="start-title">First time here? Start with these.</h2>
+      <div class="start-grid">{{signature}}</div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu" aria-labelledby="menu-title">
+    <div class="wrap">
+      <div class="menu-head">
+        <h2 id="menu-title">The menu</h2>
+        <p>Prices in rupees. Tap a price to add it to your order, then send the order to the outlet on WhatsApp.</p>
+      </div>
+    </div>
+    <nav class="menu-chips" aria-label="Menu sections"><div class="wrap chips-row">{{chips}}</div></nav>
+    <div class="wrap menu-sections">{{menuSections}}</div>
+  </section>
+
+  <section class="office" id="office" aria-labelledby="office-title">
+    <div class="wrap office-grid">
+      <div class="office-copy">
+        <h2 id="office-title">Ordering for the office?</h2>
+        <p>Team snacks, a birthday at work, an event in HITEC City or Kondapur. Tell us when and how many, and we’ll call you back with a plan and a price.</p>
+        <ul class="office-points">
+          <li>Vada pav, samosa and bread pakora for the evening break</li>
+          <li>Misal, pav bhaji and chaat for a team lunch</li>
+          <li>Ginger and masala tea for everyone</li>
+        </ul>
+      </div>
+      <form class="office-form" id="office-form" novalidate>
+        <div class="field"><label for="of-name">Your name</label><input id="of-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="of-company">Company <span>(optional)</span></label><input id="of-company" name="company" autocomplete="organization"></div>
+        <div class="field-row">
+          <div class="field"><label for="of-date">Date</label><input id="of-date" name="date" type="date" required></div>
+          <div class="field"><label for="of-time">Time</label><input id="of-time" name="time" type="time"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="of-people">How many people</label><input id="of-people" name="people" type="number" min="5" inputmode="numeric" required></div>
+          <div class="field"><label for="of-outlet">Nearest outlet</label><select id="of-outlet" name="outlet" required>{{outletOptions}}</select></div>
+        </div>
+        <div class="field"><label for="of-wish">What would you like?</label><textarea id="of-wish" name="wish" rows="3" placeholder="e.g. 40 vada pav, 20 samosa, tea for 40"></textarea></div>
+        <label class="consent"><input type="checkbox" name="consent" required> Send these details to Vithu Vada Pav on WhatsApp so they can reply to me.</label>
+        <p class="form-error" role="alert" hidden></p>
+        <button class="btn btn-ink" type="submit">Send request on WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="outlets" id="outlets" aria-labelledby="outlets-title">
+    <div class="wrap">
+      <h2 id="outlets-title">Come and eat it hot</h2>
+      <div class="outlet-grid">{{outlets}}</div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-wrap">
+      <h2 id="faq-title">Questions people ask</h2>
+      {{faq}}
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-logo">{{logo}}</div>
+      <p class="footer-line">{{line}}</p>
+    </div>
+    <div class="footer-outlets">{{footerOutlets}}</div>
+    <div class="footer-links">{{footerLinks}}</div>
+  </div>
+  <p class="wrap footer-small">© {{year}} {{name}}{{fssai}}</p>
+</footer>
+
+<div class="cart-bar" id="cart-bar" hidden>
+  <button class="cart-open" type="button" aria-haspopup="dialog" aria-controls="order-sheet"><span id="cart-count">0 items</span><span id="cart-total">₹0</span><span class="cart-cta">Review order</span></button>
+</div>
+<p class="sr-only" id="announce" aria-live="polite"></p>
+
+<dialog class="order-sheet" id="order-sheet" aria-labelledby="order-title">
+  <form method="dialog" class="sheet-inner" id="order-form">
+    <div class="sheet-head">
+      <h2 id="order-title">Your order</h2>
+      <button class="sheet-close" type="submit" value="close" aria-label="Close">×</button>
+    </div>
+    <ul class="order-lines" id="order-lines"></ul>
+    <p class="order-total">Total <strong id="order-total">₹0</strong></p>
+    <fieldset class="field">
+      <legend>Pick up from</legend>
+      <div class="outlet-choice">{{outletRadios}}</div>
+    </fieldset>
+    <div class="field"><label for="order-name">Your name</label><input id="order-name" name="name" autocomplete="name"></div>
+    <div class="field"><label for="order-note">Note <span>(optional)</span></label><input id="order-note" name="note" placeholder="e.g. less spicy, ready in 15 minutes"></div>
+    <p class="form-error" role="alert" hidden></p>
+    <button class="btn btn-ink btn-wide" type="button" id="send-order">Send order on WhatsApp</button>
+    <div class="message-preview" id="message-preview" hidden>
+      <p class="preview-note">This outlet’s WhatsApp number isn’t added yet. This is the message the outlet will receive:</p>
+      <pre id="message-text"></pre>
+    </div>
+  </form>
+</dialog>
+
+<script type="application/json" id="site-data">{{siteData}}</script>
+<script src="app.js" defer></script>
+</body>
+</html>

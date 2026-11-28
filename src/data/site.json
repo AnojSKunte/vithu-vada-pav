@@ -1,0 +1,43 @@
+{
+  "_note": "Edit this file to change shop facts. Empty strings hide that piece of the page. Then run: npm run build",
+  "name": "Vithu Vada Pav",
+  "tagline": "All the way from Mumbai",
+  "line": "We serve authentic Mumbai delicacies.",
+  "siteUrl": "",
+  "preview": true,
+  "previewNote": "Preview for Vithu Vada Pav. Prices, timings and photos still to be confirmed.",
+  "claims": ["No palm oil", "No preservatives", "No tasting powder"],
+  "award": { "by": "Zomato", "text": "Top 10 in Fast Food & Street Food, Hyderabad", "year": "" },
+  "outlets": [
+    {
+      "id": "kondapur",
+      "name": "Kondapur",
+      "landmark": "Opposite Lalita Arcade, Botanical Garden Road",
+      "street": "Block B, Road #1, 3 Cross Street, Botanical Garden Rd, opposite Lalita Arcade building, Sri Ram Nagar",
+      "locality": "Kondapur",
+      "city": "Hyderabad",
+      "region": "Telangana",
+      "postalCode": "500084",
+      "phone": "",
+      "whatsapp": "",
+      "mapsQuery": "Vithu Vada Pav, Botanical Garden Rd, Kondapur, Hyderabad 500084",
+      "note": "Dabeli is made only at this outlet."
+    },
+    {
+      "id": "hitec-city",
+      "name": "HITEC City",
+      "landmark": "Opposite Gowra Fountain Head, Huda Techno Enclave Road",
+      "street": "Huda Techno Enclave Rd, opposite Gowra Fountain Head, HUDA Techno Enclave",
+      "locality": "HITEC City",
+      "city": "Hyderabad",
+      "region": "Telangana",
+      "postalCode": "500081",
+      "phone": "",
+      "whatsapp": "",
+      "mapsQuery": "Vithu Vada Pav, Huda Techno Enclave Rd, HITEC City, Hyderabad 500081",
+      "note": ""
+    }
+  ],
+  "links": { "zomato": "", "swiggy": "", "instagram": "" },
+  "fssai": ""
+}

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vithu Vada Pav: reference 2, for approval</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Design reference for the Vithu Vada Pav website: the vada pav forms as you scroll.">
+<meta name="theme-color" content="#FFB400">
+<link rel="icon" href="../favicon.svg">
+<link rel="preload" href="fonts/rozha-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/base.webp" as="image">
+<link rel="stylesheet" href="ref2.css">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion-ok');</script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="ref2.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="brand" href="#top" aria-label="Vithu Vada Pav, back to top"><svg class="logo" viewBox="0 0 300 140" aria-hidden="true" focusable="false">
+<path fill="#E8261A" d="M26 70 C40 56 90 44 160 40 C205 37 250 38 286 44 L270 48 L292 52 L262 56 L284 61 L256 64 L278 70 L246 74 C190 86 110 94 46 92 C34 91 24 88 30 84 L50 81 L18 78 L40 74 Z"/>
+<g class="logo-word"><path d="M58 62 Q63 80 71 97 Q79 80 86 62"/><path d="M101 68 V97"/><path d="M126 24 V97"/><path d="M156 24 V97 M156 74 Q166 62 177 66 Q184 70 184 80 V97"/><path d="M206 66 V86 Q208 98 219 97 Q231 96 232 85 V66 M232 85 Q234 99 248 97"/><path d="M112 64 H252"/></g>
+<circle class="logo-dot" cx="101" cy="52" r="5.2"/>
+<text class="logo-sub" x="146" y="128" text-anchor="middle">VADA PAV</text>
+<path fill="#2E8B3A" d="M254 118 C264 128 283 125 290 108 C292 103 297 103 296 109 C293 128 269 136 255 126 Z"/><path d="M291 108 q2 -7 7 -9" fill="none" stroke="#2E8B3A" stroke-width="3" stroke-linecap="round"/>
+</svg></a>
+  <p class="ref-tag">Reference 2<span class="wide">, for approval</span></p>
+  <a class="btn btn--ink btn--small" href="#order">Order</a>
+</header>
+
+<main id="main">
+  <section class="forming" id="top" aria-labelledby="hero-title">
+    <div class="forming__stage">
+      <p class="forming__word" aria-hidden="true" lang="mr">वडा पाव</p>
+
+      <div class="forming__visual">
+        <div class="stack" role="img" aria-label="A Mumbai vada pav: soft pav with green chutney and dry garlic chutney, a golden batata vada and two fried green chillies">
+          <img class="stack__still" src="img/assembled.webp" width="768" height="1024" alt="">
+          <span class="shade shade--ground"></span>
+          <div class="part part--base"><div class="lift"><img src="img/base.webp" width="536" height="278" alt=""></div></div>
+          <span class="shade shade--vada"></span>
+          <div class="part part--vada"><div class="lift"><img src="img/vada.webp" width="367" height="258" alt=""></div></div>
+          <span class="shade shade--top"></span>
+          <div class="part part--top"><div class="lift"><img src="img/top.webp" width="472" height="204" alt=""></div></div>
+          <div class="part part--chilli"><div class="lift"><img src="img/chilli.webp" width="116" height="279" alt=""></div></div>
+          <div class="steam" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+
+      <div class="forming__copy">
+        <div class="intro">
+          <h1 id="hero-title">Mumbai’s vada pav, now in Kondapur and <span class="nw">HITEC City.</span></h1>
+          <p class="lede">All the way from Mumbai: vada pav from ₹45, misal, pav bhaji, chaat and masala tea.</p>
+          <div class="actions">
+            <a class="btn btn--ink" href="#order">Order on WhatsApp</a>
+            <a class="btn btn--line" href="#menu">See the menu</a>
+          </div>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <p class="step__mr" lang="mr">पाव</p>
+            <h2>Soft laadi pav</h2>
+            <p>Opened up, spread with green chutney and sukha lasun chutney, the dry garlic one.</p>
+          </li>
+          <li class="step">
+            <p class="step__mr" lang="mr">बटाटा वडा</p>
+            <h2>Batata vada</h2>
+            <p>Spiced potato in besan batter, fried fresh in the kadhai. It lands right on the chutney.</p>
+          </li>
+          <li class="step">
+            <p class="step__mr" lang="mr">वडा पाव</p>
+            <h2>Pressed shut</h2>
+            <p>With a fried mirchi on the side. Eat it hot.</p>
+          </li>
+        </ol>
+
+        <div class="outro">
+          <p class="price"><span class="rs">₹</span>45</p>
+          <p class="outro__name">Mumbai Vada Pav</p>
+          <p class="outro__more">Also with Amul butter, Schezwan, Amul cheese, or cheese and Schezwan.</p>
+          <div class="actions">
+            <a class="btn btn--ink" href="#order">Order on WhatsApp</a>
+            <a class="btn btn--line" href="#menu">See the menu</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress" aria-hidden="true"><i></i></div>
+    </div>
+  </section>
+
+  <section class="strip" aria-label="Why people come back">
+    <p><b>Zomato</b> Top 10 in Fast Food &amp; Street Food, Hyderabad</p>
+    <ul class="claims">
+      <li>No palm oil</li>
+      <li>No preservatives</li>
+      <li>No tasting powder</li>
+    </ul>
+  </section>
+
+  <section class="dish-sec" id="menu" aria-labelledby="dish-sec-title">
+    <h2 class="sec-title" id="dish-sec-title">Start with the classic.</h2>
+    <article class="dish" id="order">
+      <div class="dish__photo">
+        <img src="img/dish-vada-pav.webp" width="1000" height="872" loading="lazy" alt="A Mumbai vada pav with green chutney, dry garlic chutney and a fried green chilli">
+      </div>
+      <div class="dish__body">
+        <p class="dish__mr" lang="mr">वडा पाव</p>
+        <h3>Mumbai Vada Pav</h3>
+        <p class="dish__desc">Spiced potato vada fried in besan batter, in soft pav with chutneys. The one Mumbai runs on.</p>
+        <fieldset class="styles">
+          <legend>Pick your style</legend>
+          <label><input type="radio" name="vp" value="45" checked><span>Mumbai</span></label>
+          <label><input type="radio" name="vp" value="65"><span>Amul Butter</span></label>
+          <label><input type="radio" name="vp" value="65"><span>Schezwan</span></label>
+          <label><input type="radio" name="vp" value="70"><span>Amul Cheese</span></label>
+          <label><input type="radio" name="vp" value="75"><span>Cheese Schezwan</span></label>
+        </fieldset>
+        <div class="dish__buy">
+          <p class="dish__price"><span class="rs">₹</span><span data-price>45</span></p>
+          <button class="btn btn--ink" type="button" data-add>Add to order</button>
+          <div class="qty" hidden>
+            <button type="button" data-minus aria-label="One less">−</button>
+            <output data-qty aria-live="polite">1</output>
+            <button type="button" data-plus aria-label="One more">+</button>
+          </div>
+        </div>
+      </div>
+    </article>
+    <p class="next-note">Misal pav, pav bhaji, bhajiya pav and the rest of the menu get photos in this same style next.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Reference 2 for approval, 28 Nov 2026. Not the final site: prices, claims and the award year are still to be confirmed by the owner.</p>
+  <p>The food photos here are AI-made samples (Z-Image-Turbo and FLUX.2 klein, both Apache-2.0; cut out with BiRefNet, MIT). The live site will say “Images are representative” until real photos replace them. Motion: GSAP and Lenis. Type: Rozha One and Mukta (OFL).</p>
+</footer>
+</body>
+</html>
