@@ -48,3 +48,14 @@ still (`ref2/img/assembled.webp`) is composed from the same parts at the animati
 - The parts at a higher resolution (Z-Image exploded view, 1296 x 1728), so phones with sharp screens get crisp edges.
 - The other dishes (misal pav, pav bhaji, bhajiya pav, dabeli, ...) in the same style, each checked against the
   shop's own photos.
+
+## The full site (2026-11-28)
+- **The scroll moment's base:** the lying chilli in `exploded-klein-7` had a stem at both ends (Anoj spotted the same
+  flaw in the first menu photo). It was covered by an anatomically correct chilli cut from `ref2/hero2-z-58.webp`:
+  scaled 0.68 and turned 3 degrees, with the old chilli erased wherever it showed against the background. The loose
+  floating chilli (a plumper variety) was dropped; one fried chilli matches the shop's own serving.
+- **The menu photo** (`src/img/dishes/vada-pav.webp`) is now `ref2/hero2-z-58.webp`. Its two chillies each have one stem
+  and a pointed tip; the one behind is softly out of focus. Seed 58 of the same prompt as hero2-z-7.
+- **Hand-carving a tip** onto the two-stemmed chilli was tried and dropped: the result looked sliced. Prefer a seed
+  that came out right, or regenerate.
+- **The other dishes:** prompts in `dishes.json`, written from the shop's own menu-card photos.

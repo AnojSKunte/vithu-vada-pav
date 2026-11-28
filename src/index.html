@@ -15,77 +15,141 @@
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/yatra-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/mukta-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/rozha-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero/base.webp" as="image">
 <link rel="stylesheet" href="styles.css">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion-ok');</script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="motion.js" defer></script>
 <script type="application/ld+json">{{jsonld}}</script>
 </head>
 <body>
 <a class="skip" href="#menu">Skip to the menu</a>
-{{previewRibbon}}
-<header class="site-header">
+
+<header class="bar">
   <a class="brand" href="#top" aria-label="{{name}}, back to top">{{logo}}</a>
-  <nav class="site-nav" aria-label="Main">
+  {{previewTag}}
+  <nav class="bar-nav" aria-label="Main">
+    <a href="#story">Our story</a>
     <a href="#menu">Menu</a>
-    <a href="#office">Office orders</a>
     <a href="#outlets">Outlets</a>
+    <a href="#office">Office orders</a>
   </nav>
   <a class="btn btn-ink btn-small" href="#menu">Order</a>
 </header>
 
 <main id="top">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <p class="hero-tag">{{tagline}}</p>
-      <h1 id="hero-title">Mumbai’s vada pav, now in Kondapur and <span class="nowrap">HITEC City.</span></h1>
-      <p class="hero-sub">Vada pav from ₹45, the way Mumbai eats it. Misal, pav bhaji, chaat and masala tea too.</p>
-      <div class="hero-actions">
-        <a class="btn btn-ink" href="#menu">See the menu</a>
-        <a class="btn btn-line" href="#outlets">Find an outlet</a>
+  <!-- The first screen introduces the shop: the vada pav forms as you scroll. The menu starts after the story. -->
+  <section class="forming" aria-labelledby="hero-title">
+    <div class="forming-stage">
+      <p class="forming-word" aria-hidden="true" lang="mr">वडा पाव</p>
+
+      <div class="forming-visual">
+        <div class="stack" role="img" aria-label="A Mumbai vada pav: soft pav with green chutney and dry garlic chutney, a golden batata vada and a fried green chilli">
+          <img class="stack-still" src="img/hero/assembled.webp" width="768" height="1024" alt="">
+          <span class="shade shade-ground"></span>
+          <div class="part part-base"><div class="lift"><img src="img/hero/base.webp" width="501" height="298" alt=""></div></div>
+          <span class="shade shade-vada"></span>
+          <div class="part part-vada"><div class="lift"><img src="img/hero/vada.webp" width="367" height="258" alt=""></div></div>
+          <span class="shade shade-top"></span>
+          <div class="part part-top"><div class="lift"><img src="img/hero/top.webp" width="472" height="204" alt=""></div></div>
+          <div class="steam" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
       </div>
-    </div>
-    <div class="hero-art">
-      <figure class="hero-photo">
-        <img src="img/vada-pav.webp" width="480" height="329" alt="A Mumbai vada pav on a plate with fried green chillies, green chutney and red chutney" fetchpriority="high">
-      </figure>
-      <svg class="journey" viewBox="0 0 400 150" role="img" aria-labelledby="journey-title">
-        <title id="journey-title">All the way from Mumbai to Kondapur and HITEC City, Hyderabad</title>
-        <defs>
-          <mask id="journey-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="150">
-            <path class="journey-mask" d="M30 40 C 120 10, 210 30, 250 70 S 330 130, 358 104" pathLength="1"/>
-          </mask>
-        </defs>
-        <path class="journey-line" d="M30 40 C 120 10, 210 30, 250 70 S 330 130, 358 104" mask="url(#journey-reveal)"/>
-        <circle class="journey-start" cx="30" cy="40" r="6"/>
-        <text class="journey-label" x="30" y="22" text-anchor="middle">Mumbai</text>
-        <g class="journey-end">
-          <circle cx="352" cy="100" r="7"/><circle cx="368" cy="110" r="7"/>
-          <text class="journey-label" x="360" y="140" text-anchor="middle">Hyderabad</text>
-        </g>
-      </svg>
+
+      <div class="forming-copy">
+        <div class="intro">
+          <h1 id="hero-title">Mumbai’s vada pav, now in Kondapur and <span class="nowrap">HITEC City.</span></h1>
+          <p class="lede">Vada pav, misal, pav bhaji, chaat and masala tea, the way Mumbai eats them.</p>
+          <div class="actions">
+            <a class="btn btn-ink" href="#menu">See the menu</a>
+            <a class="btn btn-line" href="#outlets">Find an outlet</a>
+          </div>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <p class="step-mr" lang="mr">पाव</p>
+            <h2>Soft laadi pav</h2>
+            <p>Opened up, spread with green chutney and sukha lasun chutney, the dry garlic one.</p>
+          </li>
+          <li class="step">
+            <p class="step-mr" lang="mr">बटाटा वडा</p>
+            <h2>Batata vada</h2>
+            <p>Spiced potato in besan batter, fried in the kadhai. It lands right on the chutney.</p>
+          </li>
+          <li class="step">
+            <p class="step-mr" lang="mr">वडा पाव</p>
+            <h2>Pressed shut</h2>
+            <p>With a fried mirchi on the side. Eat it hot.</p>
+          </li>
+        </ol>
+
+        <div class="outro">
+          <p class="outro-title">{{tagline}}.</p>
+          <p class="outro-more">Two shops in Hyderabad, in Kondapur and HITEC City.</p>
+          <div class="actions">
+            <a class="btn btn-ink" href="#story">Our story</a>
+            <a class="btn btn-line" href="#menu">See the menu</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress" aria-hidden="true"><i></i></div>
     </div>
   </section>
 
   <section class="proof" aria-label="Why people come back">
-    <div class="proof-inner">
+    <div class="wrap proof-inner">
       {{award}}
       <ul class="promises">{{claims}}</ul>
     </div>
   </section>
 
-  <section class="start" aria-labelledby="start-title">
-    <div class="wrap">
-      <h2 id="start-title">First time here? Start with these.</h2>
-      <div class="start-grid">{{signature}}</div>
+  <section class="story" id="story" aria-labelledby="story-title">
+    <div class="wrap story-grid">
+      <div class="story-copy">
+        <h2 id="story-title">From Mumbai’s streets to Hyderabad’s offices.</h2>
+        <p>{{name}} brings the food Mumbai runs on to Hyderabad: vada pav with two chutneys, spicy misal, butter pav bhaji, chaat and a glass of masala tea.</p>
+        <p>There are two shops: Kondapur, in Sri Ram Nagar Colony, and HITEC City, close to the offices. Dabeli is made only at Kondapur.</p>
+        <div class="actions">
+          <a class="btn btn-ink" href="#menu">See the menu</a>
+          <a class="btn btn-line" href="#outlets">Find an outlet</a>
+        </div>
+      </div>
+      <svg class="journey" viewBox="0 0 420 300" role="img" aria-labelledby="journey-title">
+        <title id="journey-title">All the way from Mumbai to Kondapur and HITEC City in Hyderabad</title>
+        <defs>
+          <mask id="journey-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="420" height="300">
+            <path class="journey-mask" d="M48 64 C 150 30, 250 70, 268 150 S 318 236, 352 226" pathLength="1"/>
+          </mask>
+        </defs>
+        <path class="journey-line" d="M48 64 C 150 30, 250 70, 268 150 S 318 236, 352 226" pathLength="1" mask="url(#journey-reveal)"/>
+        <circle class="journey-start" cx="48" cy="64" r="8"/>
+        <text class="journey-label" x="48" y="38" text-anchor="middle">Mumbai</text>
+        <g class="journey-end">
+          <circle cx="338" cy="214" r="10"/><circle cx="366" cy="236" r="10"/>
+          <text class="journey-label" x="328" y="193" text-anchor="start">Kondapur</text>
+          <text class="journey-label" x="366" y="272" text-anchor="middle">HITEC City</text>
+        </g>
+      </svg>
     </div>
   </section>
 
   <section class="menu" id="menu" aria-labelledby="menu-title">
     <div class="wrap">
-      <div class="menu-head">
-        <h2 id="menu-title">The menu</h2>
-        <p>Prices in rupees. Tap a price to add it to your order, then send the order to the outlet on WhatsApp.</p>
-      </div>
+      <h2 class="menu-title" id="menu-title">The menu</h2>
+      <p class="menu-intro">Start with these. Tap “Add to order”, then send your order to the shop on WhatsApp.</p>
+      <div class="picks">{{signature}}</div>
+    </div>
+  </section>
+
+  <section class="board" id="board" aria-labelledby="board-title">
+    <div class="wrap board-head">
+      <h2 id="board-title">Everything on the board</h2>
+      <p>Prices in rupees. Tap an item to add it to your order.</p>
     </div>
     <nav class="menu-chips" aria-label="Menu sections"><div class="wrap chips-row">{{chips}}</div></nav>
     <div class="wrap menu-sections">{{menuSections}}</div>
@@ -145,7 +209,7 @@
     <div class="footer-outlets">{{footerOutlets}}</div>
     <div class="footer-links">{{footerLinks}}</div>
   </div>
-  <p class="wrap footer-small">© {{year}} {{name}}{{fssai}}</p>
+  <p class="wrap footer-small">© {{year}} {{name}}{{fssai}}. {{imageNote}}</p>
 </footer>
 
 <div class="cart-bar" id="cart-bar" hidden>

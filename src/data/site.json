@@ -4,10 +4,19 @@
   "tagline": "All the way from Mumbai",
   "line": "We serve authentic Mumbai delicacies.",
   "siteUrl": "",
+  "previewUrl": "https://anojskunte.github.io/vithu-vada-pav/",
   "preview": true,
   "previewNote": "Preview for Vithu Vada Pav. Prices, timings and photos still to be confirmed.",
-  "claims": ["No palm oil", "No preservatives", "No tasting powder"],
-  "award": { "by": "Zomato", "text": "Top 10 in Fast Food & Street Food, Hyderabad", "year": "" },
+  "claims": [
+    "No palm oil",
+    "No preservatives",
+    "No tasting powder"
+  ],
+  "award": {
+    "by": "Zomato",
+    "text": "Top 10 in Fast Food & Street Food, Hyderabad",
+    "year": ""
+  },
   "outlets": [
     {
       "id": "kondapur",
@@ -38,6 +47,10 @@
       "note": ""
     }
   ],
-  "links": { "zomato": "", "swiggy": "", "instagram": "" },
+  "links": {
+    "zomato": "",
+    "swiggy": "",
+    "instagram": ""
+  },
   "fssai": ""
 }

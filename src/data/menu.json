@@ -1,102 +1,357 @@
 {
-  "_note": "Prices in rupees, from the printed menu card (photo of 2026-11-27). \"check\": true marks items to confirm with the owner. Then run: npm run build",
+  "_note": "Prices in rupees, from the printed menu card (photo of 2026-11-27). \"check\": true marks items to confirm with the owner. \"art\" names a dish photo in src/img/dishes/<art>.webp; until that file exists the page shows the dish's Marathi name on a yellow disc instead. Then run: npm run build",
+  "arts": {
+    "vada-pav": "A Mumbai vada pav: soft pav with green chutney and garlic chutney, a golden batata vada and two fried green chillies",
+    "bhajiya-pav": "Batata bhajiya pav with chutneys",
+    "misal-pav": "Misal pav: spicy sprout curry topped with farsan, onion and coriander, with pav",
+    "pav-bhaji": "Pav bhaji with butter, onion, lemon and buttered pav",
+    "dahi-papdi-chaat": "Dahi papdi chaat with sev, chutneys and pomegranate",
+    "bread-pakora": "Bread pakora with green chutney",
+    "samosa-pav": "Samosa pav with chutneys",
+    "poha": "Poha topped with sev, coriander and lemon",
+    "dabeli": "Dabeli: sweet-spicy filling in pav with pomegranate and sev",
+    "masala-tea": "A glass of masala tea"
+  },
   "signature": [
-    { "id": "vada-pav-mumbai", "photo": "vada-pav", "blurb": "Spiced potato vada fried in besan batter, in soft pav with chutneys. The one Mumbai runs on." },
-    { "id": "misal-pav", "photo": "misal-pav", "blurb": "Spicy sprout misal topped with farsan, onion and lemon, with pav on the side." },
-    { "id": "pav-bhaji-butter", "photo": "pav-bhaji", "blurb": "Vegetable bhaji cooked down in butter, with buttered pav." },
-    { "id": "dabeli", "devanagari": "दाबेली", "blurb": "Our most requested. Sweet-spicy filling, pomegranate and sev in pav. Made only at Kondapur." }
+    {
+      "id": "vada-pav-mumbai",
+      "blurb": "Spiced potato vada fried in besan batter, in soft pav with chutneys. The one Mumbai runs on.",
+      "art": "vada-pav"
+    },
+    {
+      "id": "misal-pav",
+      "blurb": "Spicy sprout misal topped with farsan, onion and lemon, with pav on the side.",
+      "art": "misal-pav"
+    },
+    {
+      "id": "pav-bhaji-butter",
+      "blurb": "Vegetable bhaji cooked down in butter, with buttered pav.",
+      "art": "pav-bhaji"
+    },
+    {
+      "id": "dabeli",
+      "devanagari": "दाबेली",
+      "blurb": "Our most requested. Sweet-spicy filling, pomegranate and sev in pav. Made only at Kondapur.",
+      "art": "dabeli"
+    }
   ],
   "sections": [
     {
-      "id": "vada-pav", "name": "Vada Pav", "devanagari": "वडा पाव", "photo": "cheese-vada-pav",
-      "styled": { "base": "Vada Pav", "styles": [
-        { "id": "vada-pav-mumbai", "style": "Mumbai", "name": "Mumbai Vada Pav", "price": 45 },
-        { "id": "vada-pav-butter", "style": "Amul Butter", "name": "Amul Butter Vada Pav", "price": 65 },
-        { "id": "vada-pav-schezwan", "style": "Schezwan", "name": "Schezwan Vada Pav", "price": 65 },
-        { "id": "vada-pav-cheese", "style": "Amul Cheese", "name": "Amul Cheese Vada Pav", "price": 70 },
-        { "id": "vada-pav-cheese-schezwan", "style": "Cheese Schezwan", "name": "Cheese Schezwan Vada Pav", "price": 75 }
-      ] },
-      "items": [ { "id": "vada-plate", "name": "Vada Plate", "detail": "2 pcs, no pav", "price": 60 } ]
-    },
-    {
-      "id": "bhajiya", "name": "Batata Bhajiya", "devanagari": "बटाटा भजी", "photo": "bhajiya-pav",
-      "styled": { "base": "Batata Bhajiya Pav", "styles": [
-        { "id": "bhajiya-pav-mumbai", "style": "Mumbai", "name": "Mumbai Batata Bhajiya Pav", "price": 45 },
-        { "id": "bhajiya-pav-butter", "style": "Amul Butter", "name": "Amul Butter Batata Bhajiya Pav", "price": 65 },
-        { "id": "bhajiya-pav-schezwan", "style": "Schezwan", "name": "Schezwan Bhajiya Pav", "price": 65 },
-        { "id": "bhajiya-pav-cheese", "style": "Amul Cheese", "name": "Amul Cheese Bhajiya Pav", "price": 70 },
-        { "id": "bhajiya-pav-cheese-schezwan", "style": "Cheese Schezwan", "name": "Cheese Schezwan Bhajiya Pav", "price": 75 }
-      ] },
-      "items": [ { "id": "bhaji-plate", "name": "Batata Bhaji Plate", "detail": "no pav", "price": 65 } ]
-    },
-    {
-      "id": "misal", "name": "Misal Pav", "devanagari": "मिसळ पाव", "photo": "misal-spread",
+      "id": "vada-pav",
+      "name": "Vada Pav",
+      "devanagari": "वडा पाव",
+      "styled": {
+        "base": "Vada Pav",
+        "styles": [
+          {
+            "id": "vada-pav-mumbai",
+            "style": "Mumbai",
+            "name": "Mumbai Vada Pav",
+            "price": 45
+          },
+          {
+            "id": "vada-pav-butter",
+            "style": "Amul Butter",
+            "name": "Amul Butter Vada Pav",
+            "price": 65
+          },
+          {
+            "id": "vada-pav-schezwan",
+            "style": "Schezwan",
+            "name": "Schezwan Vada Pav",
+            "price": 65
+          },
+          {
+            "id": "vada-pav-cheese",
+            "style": "Amul Cheese",
+            "name": "Amul Cheese Vada Pav",
+            "price": 70
+          },
+          {
+            "id": "vada-pav-cheese-schezwan",
+            "style": "Cheese Schezwan",
+            "name": "Cheese Schezwan Vada Pav",
+            "price": 75
+          }
+        ]
+      },
       "items": [
-        { "id": "misal-pav", "name": "Misal Pav", "price": 160 },
-        { "id": "vada-usal-pav", "name": "Vada Usal Pav", "price": 160 },
-        { "id": "extra-misal-tarri", "name": "Extra Misal Tarri", "price": 60 },
-        { "id": "extra-plain-pav", "name": "Extra Plain Pav", "price": 18 }
-      ]
+        {
+          "id": "vada-plate",
+          "name": "Vada Plate",
+          "detail": "2 pcs, no pav",
+          "price": 60
+        }
+      ],
+      "art": "vada-pav"
     },
     {
-      "id": "pav-bhaji", "name": "Pav Bhaji", "devanagari": "पाव भाजी", "photo": "pav-bhaji",
+      "id": "bhajiya",
+      "name": "Batata Bhajiya",
+      "devanagari": "बटाटा भजी",
+      "styled": {
+        "base": "Batata Bhajiya Pav",
+        "styles": [
+          {
+            "id": "bhajiya-pav-mumbai",
+            "style": "Mumbai",
+            "name": "Mumbai Batata Bhajiya Pav",
+            "price": 45
+          },
+          {
+            "id": "bhajiya-pav-butter",
+            "style": "Amul Butter",
+            "name": "Amul Butter Batata Bhajiya Pav",
+            "price": 65
+          },
+          {
+            "id": "bhajiya-pav-schezwan",
+            "style": "Schezwan",
+            "name": "Schezwan Bhajiya Pav",
+            "price": 65
+          },
+          {
+            "id": "bhajiya-pav-cheese",
+            "style": "Amul Cheese",
+            "name": "Amul Cheese Bhajiya Pav",
+            "price": 70
+          },
+          {
+            "id": "bhajiya-pav-cheese-schezwan",
+            "style": "Cheese Schezwan",
+            "name": "Cheese Schezwan Bhajiya Pav",
+            "price": 75
+          }
+        ]
+      },
       "items": [
-        { "id": "pav-bhaji-butter", "name": "Mumbai Butter Pav Bhaji", "price": 170 },
-        { "id": "pav-bhaji-cheese", "name": "Cheese Pav Bhaji", "price": 190 },
-        { "id": "extra-butter-pav", "name": "Extra Butter Pav", "price": 25 }
-      ]
+        {
+          "id": "bhaji-plate",
+          "name": "Batata Bhaji Plate",
+          "detail": "no pav",
+          "price": 65
+        }
+      ],
+      "art": "bhajiya-pav"
     },
     {
-      "id": "chaat", "name": "Chaat", "devanagari": "चाट", "photo": "dahi-papdi-chaat",
+      "id": "misal",
+      "name": "Misal Pav",
+      "devanagari": "मिसळ पाव",
       "items": [
-        { "id": "ragda-samosa-chaat", "name": "Ragda Samosa Chaat", "price": 100 },
-        { "id": "dahi-samosa-chaat", "name": "Dahi Samosa Chaat", "price": 110 },
-        { "id": "ragda-papdi-chaat", "name": "Ragda Papdi Chaat", "price": 100 },
-        { "id": "dahi-papdi-chaat", "name": "Dahi Papdi Chaat", "price": 110, "check": true },
-        { "id": "bhel-puri", "name": "Bhel Puri", "price": 95, "check": true },
-        { "id": "sev-puri", "name": "Sev Puri", "detail": "6 pcs", "price": 95 }
-      ]
+        {
+          "id": "misal-pav",
+          "name": "Misal Pav",
+          "price": 160
+        },
+        {
+          "id": "vada-usal-pav",
+          "name": "Vada Usal Pav",
+          "price": 160
+        },
+        {
+          "id": "extra-misal-tarri",
+          "name": "Extra Misal Tarri",
+          "price": 60
+        },
+        {
+          "id": "extra-plain-pav",
+          "name": "Extra Plain Pav",
+          "price": 18
+        }
+      ],
+      "art": "misal-pav"
     },
     {
-      "id": "bread-pakora", "name": "Bread Pakora", "devanagari": "ब्रेड पकोडा", "photo": "bread-pakora",
-      "styled": { "base": "Bread Pakora", "styles": [
-        { "id": "bread-pakora-mumbai", "style": "Mumbai", "name": "Mumbai Bread Pakora", "price": 45 },
-        { "id": "bread-pakora-schezwan", "style": "Schezwan", "name": "Schezwan Bread Pakora", "price": 65 },
-        { "id": "bread-pakora-cheese", "style": "Amul Cheese", "name": "Amul Cheese Bread Pakora", "price": 70 },
-        { "id": "bread-pakora-cheese-schezwan", "style": "Cheese Schezwan", "name": "Cheese Schezwan Bread Pakora", "price": 75 }
-      ] },
-      "items": []
-    },
-    {
-      "id": "samosa", "name": "Samosa", "devanagari": "समोसा", "photo": "samosa-pav",
+      "id": "pav-bhaji",
+      "name": "Pav Bhaji",
+      "devanagari": "पाव भाजी",
       "items": [
-        { "id": "samosa-pav", "name": "Samosa Pav", "price": 45 },
-        { "id": "samosa", "name": "Samosa", "price": 28 },
-        { "id": "samosa-plate", "name": "Samosa Plate", "detail": "2 pcs", "price": 56 }
-      ]
+        {
+          "id": "pav-bhaji-butter",
+          "name": "Mumbai Butter Pav Bhaji",
+          "price": 170
+        },
+        {
+          "id": "pav-bhaji-cheese",
+          "name": "Cheese Pav Bhaji",
+          "price": 190
+        },
+        {
+          "id": "extra-butter-pav",
+          "name": "Extra Butter Pav",
+          "price": 25
+        }
+      ],
+      "art": "pav-bhaji"
     },
     {
-      "id": "poha", "name": "Poha", "devanagari": "पोहे", "photo": "poha",
+      "id": "chaat",
+      "name": "Chaat",
+      "devanagari": "चाट",
       "items": [
-        { "id": "poha", "name": "Poha", "price": 100, "check": true },
-        { "id": "tarri-poha", "name": "Tarri Poha", "price": 130 }
-      ]
+        {
+          "id": "ragda-samosa-chaat",
+          "name": "Ragda Samosa Chaat",
+          "price": 100
+        },
+        {
+          "id": "dahi-samosa-chaat",
+          "name": "Dahi Samosa Chaat",
+          "price": 110
+        },
+        {
+          "id": "ragda-papdi-chaat",
+          "name": "Ragda Papdi Chaat",
+          "price": 100
+        },
+        {
+          "id": "dahi-papdi-chaat",
+          "name": "Dahi Papdi Chaat",
+          "price": 110,
+          "check": true
+        },
+        {
+          "id": "bhel-puri",
+          "name": "Bhel Puri",
+          "price": 95,
+          "check": true
+        },
+        {
+          "id": "sev-puri",
+          "name": "Sev Puri",
+          "detail": "6 pcs",
+          "price": 95
+        }
+      ],
+      "art": "dahi-papdi-chaat"
     },
     {
-      "id": "chef-special", "name": "Chef Special", "devanagari": "खास",
-      "items": [
-        { "id": "dabeli", "name": "Dabeli", "detail": "Kondapur only", "price": 65 },
-        { "id": "kadi-pakora", "name": "Kadi Pakora", "price": 179 },
-        { "id": "dal-tadka-rice", "name": "Dal Tadka Rice", "price": 179 }
-      ]
+      "id": "bread-pakora",
+      "name": "Bread Pakora",
+      "devanagari": "ब्रेड पकोडा",
+      "styled": {
+        "base": "Bread Pakora",
+        "styles": [
+          {
+            "id": "bread-pakora-mumbai",
+            "style": "Mumbai",
+            "name": "Mumbai Bread Pakora",
+            "price": 45
+          },
+          {
+            "id": "bread-pakora-schezwan",
+            "style": "Schezwan",
+            "name": "Schezwan Bread Pakora",
+            "price": 65
+          },
+          {
+            "id": "bread-pakora-cheese",
+            "style": "Amul Cheese",
+            "name": "Amul Cheese Bread Pakora",
+            "price": 70
+          },
+          {
+            "id": "bread-pakora-cheese-schezwan",
+            "style": "Cheese Schezwan",
+            "name": "Cheese Schezwan Bread Pakora",
+            "price": 75
+          }
+        ]
+      },
+      "items": [],
+      "art": "bread-pakora"
     },
     {
-      "id": "tea", "name": "Tea", "devanagari": "चहा",
+      "id": "samosa",
+      "name": "Samosa",
+      "devanagari": "समोसा",
       "items": [
-        { "id": "ginger-tea", "name": "Ginger Tea", "price": 20 },
-        { "id": "masala-tea", "name": "Masala Tea", "price": 25 },
-        { "id": "glass-cup", "name": "Glass Cup", "detail": "extra", "price": 20 }
-      ]
+        {
+          "id": "samosa-pav",
+          "name": "Samosa Pav",
+          "price": 45
+        },
+        {
+          "id": "samosa",
+          "name": "Samosa",
+          "price": 28
+        },
+        {
+          "id": "samosa-plate",
+          "name": "Samosa Plate",
+          "detail": "2 pcs",
+          "price": 56
+        }
+      ],
+      "art": "samosa-pav"
+    },
+    {
+      "id": "poha",
+      "name": "Poha",
+      "devanagari": "पोहे",
+      "items": [
+        {
+          "id": "poha",
+          "name": "Poha",
+          "price": 100,
+          "check": true
+        },
+        {
+          "id": "tarri-poha",
+          "name": "Tarri Poha",
+          "price": 130
+        }
+      ],
+      "art": "poha"
+    },
+    {
+      "id": "chef-special",
+      "name": "Chef Special",
+      "devanagari": "खास",
+      "items": [
+        {
+          "id": "dabeli",
+          "name": "Dabeli",
+          "detail": "Kondapur only",
+          "price": 65
+        },
+        {
+          "id": "kadi-pakora",
+          "name": "Kadi Pakora",
+          "price": 179
+        },
+        {
+          "id": "dal-tadka-rice",
+          "name": "Dal Tadka Rice",
+          "price": 179
+        }
+      ],
+      "art": "dabeli"
+    },
+    {
+      "id": "tea",
+      "name": "Tea",
+      "devanagari": "चहा",
+      "items": [
+        {
+          "id": "ginger-tea",
+          "name": "Ginger Tea",
+          "price": 20
+        },
+        {
+          "id": "masala-tea",
+          "name": "Masala Tea",
+          "price": 25
+        },
+        {
+          "id": "glass-cup",
+          "name": "Glass Cup",
+          "detail": "extra",
+          "price": 20
+        }
+      ],
+      "art": "masala-tea"
     }
   ]
 }
