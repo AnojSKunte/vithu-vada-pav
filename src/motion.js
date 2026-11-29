@@ -1,7 +1,7 @@
 // Vithu Vada Pav: the one moment. The parts of one vada pav (complete cut-outs of one photo) float apart on yellow;
 // scrolling assembles them: the vada lands on the chutney, the top pav presses it shut, then the shop's tagline.
 // GSAP ScrollTrigger scrubs one pinned timeline; Lenis smooths the scroll and ScrollTrigger reads it.
-// Further down, the dotted "All the way from Mumbai" line draws itself as the story comes into view.
+// Further down, the dotted "All the way from Mumbai" line draws itself with the scroll as the story comes into view.
 // Without motion (reduced-motion setting, or no JS) the page shows the finished still and the steps as a list.
 (() => {
   const root = document.documentElement;
@@ -119,8 +119,11 @@
     .to({}, { duration: 1.2 }, 8.5);
 
   // Our story: a red marker travels the route from Mumbai and lays the dotted line behind it, dot by dot; then the
-  // two Hyderabad pins and their names arrive. It plays in time once the map is in view (not scrubbed), so a fast
-  // scroll or the "Our story" link still shows the journey as motion. Scrolling back above the map resets it.
+  // two Hyderabad pins and their names arrive. The trip follows the scroll (Anoj, 2026-11-29: "with the scroll,
+  // very smooth"): it starts as Mumbai comes up from the bottom of the screen and lands as the map's centre
+  // reaches 62% of the screen height (the "Our story" link brings it to about 60% on a laptop, so the link shows
+  // the whole trip). Scrolling back takes it back. The scrub's 1 s catch-up, on top of Lenis, keeps a fast flick or the
+  // "Our story" link moving smoothly instead of jumping.
   // The dots are real circles placed along the path: a masked, dash-offset reveal left the whole line showing.
   const journey = $('.journey');
   if (journey) {
@@ -159,18 +162,17 @@
     gsap.set('.journey-end text', { autoAlpha: 0, y: 10 });
     draw();
 
-    const travel = 2.6;
-    const trail = gsap.timeline({ paused: true })
-      .to('.journey-start', { scale: 1.3, transformOrigin: '50% 50%', duration: 0.2, yoyo: true, repeat: 1, ease: 'power1.inOut' }, 0)
-      .to(trip, { at: length + grow, duration: travel, ease: 'sine.inOut', onUpdate: draw }, 0.15)
-      .to('.journey-end circle', { scale: 1, autoAlpha: 1, stagger: 0.15, duration: 0.45, ease: 'back.out(2.5)' }, travel - 0.15)
-      .to(marker, { autoAlpha: 0, duration: 0.3 }, travel)
-      .to('.journey-end text', { autoAlpha: 1, y: 0, stagger: 0.15, duration: 0.35, ease: 'power2.out' }, travel);
-    ScrollTrigger.create({
-      trigger: journey, start: 'center 75%',
-      onEnter: () => trail.restart(),
-      onLeaveBack: () => { trail.pause(0); draw(); },
-    });
+    // Timeline units are shares of the scroll range: Mumbai pulses as it starts, the marker travels at an even pace
+    // with the scroll (ease none: the line stays under the finger), the pins land as it arrives, then the names
+    gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: journey, start: 'top 88%', end: 'center 62%', scrub: 1, invalidateOnRefresh: true },
+    })
+      .to('.journey-start', { scale: 1.35, transformOrigin: '50% 50%', duration: 0.05, yoyo: true, repeat: 1, ease: 'power1.inOut' }, 0)
+      .to(trip, { at: length + grow, duration: 0.9, onUpdate: draw }, 0.03)
+      .to('.journey-end circle', { scale: 1, autoAlpha: 1, stagger: 0.04, duration: 0.1, ease: 'back.out(2.5)' }, 0.86)
+      .to(marker, { autoAlpha: 0, duration: 0.05 }, 0.93)
+      .to('.journey-end text', { autoAlpha: 1, y: 0, stagger: 0.04, duration: 0.08, ease: 'power2.out' }, 0.94);
   }
 
   // Fonts change the copy's height; re-measure the pin once they are in
