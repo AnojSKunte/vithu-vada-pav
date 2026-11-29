@@ -1,6 +1,9 @@
 // Make the dish photos listed in assets-src/ai/dishes.json, one seed at a time, until the free allowance runs out.
-// usage: node tools/make-dishes.mjs [--seed N] [art ...]   (no names: every dish that has no image yet)
-// --seed N makes only that seed, so one photo per dish comes first and second choices later.
+// usage: node tools/make-dishes.mjs [--seed N[,N...]] [art ...]   (no names: every dish that has no image yet)
+//        node tools/make-dishes.mjs --jobs <jobs.json> [--seed N[,N...]] [art ...]
+// --seed makes only those seeds, so one photo per dish comes first and second choices later.
+// --jobs writes the same prompts as a job list for Kaggle's free GPU instead (names <art>-k<seed>), for
+// D:/ANOJ/90-Dev-Tools/skill-factory/skills/ai/ai-product-photos/scripts/kaggle-run.mjs zimage <jobs.json> <outDir>.
 // Uses tools/gradio-call.mjs (the Z-Image-Turbo demo Space) with Anoj's Hugging Face token from
 // %USERPROFILE%\keys\shared\huggingface.key (never printed). Each call reserves 60 s of the free daily ZeroGPU
 // allowance: about 10 images a day.
@@ -19,16 +22,21 @@ const ARGS = join(OUT, 'args');
 mkdirSync(ARGS, { recursive: true });
 const argv = process.argv.slice(2);
 const seedAt = argv.indexOf('--seed');
-const seedOnly = seedAt >= 0 ? [+argv[seedAt + 1]] : null;
-const only = argv.filter((a, i) => !a.startsWith('--') && !(seedAt >= 0 && i === seedAt + 1));
+const seedOnly = seedAt >= 0 ? argv[seedAt + 1].split(',').map(Number) : null;
+const jobsAt = argv.indexOf('--jobs');
+const jobsFile = jobsAt >= 0 ? argv[jobsAt + 1] : null;
+const only = argv.filter((a, i) => !a.startsWith('--') && !(i > 0 && argv[i - 1].startsWith('--')));
+const [width, height] = spec.size.match(/\d+/g).map(Number);
+const jobs = [];
 
 for (const d of spec.dishes) {
   if (only.length && !only.includes(d.art)) continue;
   if (!only.length && existsSync(join(ROOT, 'src', 'img', 'dishes', `${d.art}.webp`))) continue;
   for (const seed of seedOnly || d.seeds) {
+    const prompt = `${spec.style} ${d.prompt.replaceAll('{chilli}', spec.chilli)}`;
+    if (jobsFile) { jobs.push({ name: `${d.art}-k${seed}`, prompt, seed, width, height }); continue; }
     const out = join(OUT, `${d.art}-${seed}`);
     if (existsSync(`${out}.png`)) continue;
-    const prompt = `${spec.style} ${d.prompt.replaceAll('{chilli}', spec.chilli)}`;
     const argsFile = join(ARGS, `${d.art}-${seed}.json`);
     writeFileSync(argsFile, JSON.stringify([prompt, spec.size, seed, 8, 3, false, []]));
     try {
@@ -41,4 +49,7 @@ for (const d of spec.dishes) {
     }
   }
 }
-console.log('Done. Check every image by eye before cutting it out.');
+if (jobsFile) {
+  writeFileSync(jobsFile, JSON.stringify(jobs, null, 1));
+  console.log(`${jobs.length} jobs in ${jobsFile}`);
+} else console.log('Done. Check every image by eye before cutting it out.');

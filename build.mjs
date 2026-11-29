@@ -34,6 +34,12 @@ const dishArt = (art, mr, { eager = false } = {}) => {
 };
 const usesAiArt = Object.keys(menu.arts ?? {}).some(hasArt);
 
+// The dabeli film (src/video/dabeli.mp4, AI-made, 9 s, no sound). A play badge on the dabeli's disc in "Start with
+// these" opens it in a dialog; nothing loads until someone asks to watch it. Without the file there's no button.
+// FILM=off leaves it out of a build (e.g. `FILM=off npm run deploy` while the film waits for approval).
+const FILM = process.env.FILM !== 'off' && existsSync(join(SRC, 'video', 'dabeli.mp4'));
+const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
+
 // Every orderable item, by id (styled variants included)
 const allItems = new Map();
 for (const s of menu.sections) {
@@ -58,9 +64,26 @@ const signature = menu.signature.map((s) => {
   const mr = s.devanagari ?? sectionOf(s.id)?.devanagari ?? it.name;
   const add = `<button class="btn btn-ink btn-small" type="button" ${addAttrs(it)} aria-label="Add ${esc(it.name)} to your order, ${it.price} rupees">Add to order</button>`;
   const badge = s.id === 'dabeli' ? '<span class="badge">Only at Kondapur</span>' : '';
-  return `<article class="pick">${dishArt(s.art, mr)}
-<div class="pick-body"><p class="pick-name"><span>${esc(it.name)}</span><span class="price"><span class="rs">₹</span>${it.price}</span></p><p class="pick-blurb">${esc(s.blurb)}</p>${badge}${add}</div></article>`;
+  const filmHere = FILM && s.id === 'dabeli';
+  // The disc is a pointer shortcut; the text button is the one keyboards and screen readers use
+  const art = filmHere ? `<div class="film-thumb" data-film>${dishArt(s.art, mr)}<span class="film-badge" aria-hidden="true">${PLAY}</span></div>` : dishArt(s.art, mr);
+  const watch = filmHere ? `<button class="film-link" type="button" data-film aria-haspopup="dialog" aria-controls="film">${PLAY}<span><span class="film-label">Watch it being made</span> <span class="film-time">(9 s)</span></span></button>` : '';
+  return `<article class="pick">${art}
+<div class="pick-body"><p class="pick-name"><span>${esc(it.name)}</span><span class="price"><span class="rs">₹</span>${it.price}</span></p><p class="pick-blurb">${esc(s.blurb)}</p>${badge}${watch}${add}</div></article>`;
 }).join('\n');
+
+const dabeli = allItems.get('dabeli');
+const film = FILM && dabeli ? `<dialog class="film" id="film" aria-labelledby="film-title">
+  <div class="film-inner">
+    <div class="sheet-head"><h2 id="film-title">Dabeli, layer by layer</h2><button class="sheet-close" type="button" data-film-close aria-label="Close">×</button></div>
+    <div class="film-frame">
+      <video muted playsinline preload="none" tabindex="0" width="1280" height="720" data-src="video/dabeli.mp4" data-poster="video/dabeli-poster.webp" aria-label="Film: a dabeli being made, layer by layer. Tap to pause." aria-describedby="film-note"></video>
+      <button class="btn btn-ink btn-small film-again" type="button" hidden>Watch again</button>
+    </div>
+    <p class="film-note" id="film-note">This film is AI-made, to show how a dabeli comes together.</p>
+    <div class="film-order"><p class="pick-name"><span>${esc(dabeli.name)}</span><span class="price"><span class="rs">₹</span>${dabeli.price}</span></p><button class="btn btn-ink" type="button" ${addAttrs(dabeli)} aria-label="Add ${esc(dabeli.name)} to your order, ${dabeli.price} rupees">Add to order</button></div>
+  </div>
+</dialog>` : '';
 
 const chips = menu.sections.map((s) => `<a class="chip" href="#m-${esc(s.id)}">${esc(s.name)}</a>`).join('');
 
@@ -136,7 +159,8 @@ const vars = {
   line: esc(site.line),
   year: String(new Date().getFullYear()),
   previewTag: site.preview ? `<p class="preview-tag" title="${esc(site.previewNote)}">Preview</p>` : '',
-  imageNote: usesAiArt ? 'Food images are representative.' : '',
+  imageNote: usesAiArt ? `Food photos${FILM ? ' and the dabeli film' : ''} are AI-made illustrations.` : '',
+  film,
   logo: '',
   award: site.award?.text ? `<p class="award"><strong>${esc(site.award.by)}</strong>${esc(site.award.text)}${site.award.year ? ` <span class="year">(${esc(site.award.year)})</span>` : ''}</p>` : '',
   claims: site.claims.map((c) => `<li>${esc(c)}</li>`).join(''),
@@ -167,6 +191,7 @@ if (site.preview) html = html.replace('<meta charset="utf-8">', '<meta charset="
 writeFileSync(join(DIST, 'index.html'), html);
 for (const f of ['styles.css', 'app.js', 'motion.js']) copyFileSync(join(SRC, f), join(DIST, f));
 cpSync(join(SRC, 'img'), join(DIST, 'img'), { recursive: true });
+if (FILM) cpSync(join(SRC, 'video'), join(DIST, 'video'), { recursive: true });
 const FONTS = [
   ['rozha-one', 'rozha-one-latin-400-normal.woff2'], ['rozha-one', 'rozha-one-devanagari-400-normal.woff2'],
   ['mukta', 'mukta-latin-400-normal.woff2'], ['mukta', 'mukta-latin-600-normal.woff2'], ['mukta', 'mukta-latin-700-normal.woff2'],
@@ -181,7 +206,7 @@ writeFileSync(join(DIST, 'favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg
 writeFileSync(join(DIST, 'robots.txt'), site.preview ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n${site.siteUrl ? `Sitemap: ${abs('sitemap.xml')}\n` : ''}`);
 if (site.siteUrl) writeFileSync(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${esc(site.siteUrl)}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url></urlset>\n`);
 // Cloudflare Pages caching rules
-writeFileSync(join(DIST, '_headers'), '/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=2592000\n/*.html\n  Cache-Control: public, max-age=0, must-revalidate\n');
+writeFileSync(join(DIST, '_headers'), '/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=2592000\n/video/*\n  Cache-Control: public, max-age=2592000\n/*.html\n  Cache-Control: public, max-age=0, must-revalidate\n');
 
 // Reference pages for Anoj's approval, each served at /<folder>/ with the motion libraries and fonts it uses.
 // Rejected references move to archive/ and are no longer built.

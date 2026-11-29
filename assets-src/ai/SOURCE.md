@@ -59,3 +59,52 @@ still (`ref2/img/assembled.webp`) is composed from the same parts at the animati
 - **Hand-carving a tip** onto the two-stemmed chilli was tried and dropped: the result looked sliced. Prefer a seed
   that came out right, or regenerate.
 - **The other dishes:** prompts in `dishes.json`, written from the shop's own menu-card photos.
+
+## Dish photos, round 1 (2026-11-28, about 23:10): prompts v1, seed 7
+Model: **Z-Image-Turbo** (Tongyi-MAI, Apache-2.0), demo Space, 1536 x 1536, 8 steps. Files in `dishes/`; the exact
+prompt of each is in `dishes/args/` (not in git). None passed the check:
+- **misal-pav-7** (maybe): the pav buns pass, but the beans are chickpea-sized instead of small sprouted matki, the
+  gravy is thick and creamy instead of a thin oily tarri, and there is little sev next to the shop's photo.
+- **pav-bhaji-7** (fail): the bhaji is brown and crumbly and reads as minced-meat keema, not a smooth vegetable mash.
+- **bhajiya-pav-7** (fail): plain pan-fried potato rounds with no batter; two chillies, one with a stem at each end.
+- **dahi-papdi-chaat-7** (fail): no papdi at all; roasted potato chunks and misshapen chickpeas, almost no sev.
+- **bread-pakora-7** (fail): a breadcrumb crust and sliced potato inside; its chilli has a stem at each end.
+Prompts v2 (`dishes.json`) describe the look of each dish and leave chillies out. Round 2 uses seed 21.
+
+## Dish photos, round 2 (2026-11-28, about 23:25): prompts v2, seed 21
+- **misal-pav-21** (maybe+): runnier red gravy with an oily sheen and glossy laadi-pav tops, but the topping is flat,
+  noodle-like strips instead of fine sev, and the beans are as big as pinto beans.
+- **pav-bhaji-21** (fail): redder, with a butter pool, but the bhaji is still grainy like keema, and there is
+  chopped onion inside the buns.
+- The free allowance ran out after these: 7 images in all tonight (not the 10 we expected).
+
+## Dish photos, final (2026-11-29): Google Flow, with the shop's photos as references
+Z-Image failed on likeness 7 of 7, so Anoj made the photos in **Google Flow** (his Google account, in the browser).
+Each prompt had the shop's own photo of the dish as its reference: crops of their printed menu card, and for dabeli
+their Zomato award poster. Every prompt asked for the dish exactly as in the reference, on a plain white plate on
+light grey, three-quarter view, soft light, square, with no text, hands or extra things in the picture. Prompts:
+`private/flow-kit/PROMPTS.txt` in the client folder (not in this repo). Results: 2048 x 2048 PNGs. Google's small
+sparkle mark sits on the background, so the cut-out removes it; the footer labels the photos AI-made.
+
+**Check, all 9 passed:** each dish was compared with the shop's photo, and every chilli was checked at full size
+(bhajiya pav, bread pakora and samosa pav have two each; all six have one stem and a pointed tip). Masala tea had
+no reference photo.
+
+**Cut-outs** (BiRefNet-lite on the CPU, then `python tools/export-dish.py <cut.png> <art> --cut`, 900 px WebP q84):
+- straight from `tools/cutout.py`: bhajiya pav, dahi papdi chaat, bread pakora, samosa pav, dabeli, masala tea
+  (the tea is padded with `--min-aspect 1.2`, so the tall glass sits inside its disc);
+- **misal pav:** the plain cut kept half of the white plate. Each part was cut from its own crop instead (bowl, the
+  two pav, onion and lemon), so the flat plate drops out; one stray speck was removed;
+- **poha and pav bhaji:** the plain cut dropped the white bowl and most of the tray, since white on light grey reads
+  as background to the model. The vessel's outline was traced from its centre (brighter or more colourful than the
+  floor) and joined to the food cut. Poha's shaded lower bowl wall matches the floor exactly, so below row 1250 its
+  outline was made convex. The method is now `scripts/vessel-cut.py` in the `ai-product-photos` skill.
+- The rule for the set: keep the vessel a wet dish is served in (bowl, tray, glass); drop flat plates and side bowls.
+
+## The dabeli film (2026-11-29)
+From Anoj: a Google Flow video of a dabeli being built (1280 x 720, 24 fps, 8.9 s, with sound; the 8.5 MB original
+is in `private/flow-kit/`). Web copy without sound, 1.0 MB:
+`ffmpeg -i <original> -an -c:v libx264 -preset slow -crf 25 -profile:v high -pix_fmt yuv420p -movflags +faststart src/video/dabeli.mp4`.
+Poster: its first frame (`-ss 0 -frames:v 1 -c:v libwebp -quality 78`). Google's sparkle mark stays in its corner;
+it shows on wide screens, where the film is 16:9, and phones see a square crop. On the page the dabeli card's
+"Watch it being made" opens it in a dialog that says the film is AI-made; nothing loads until someone taps.

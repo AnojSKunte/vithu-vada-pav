@@ -210,5 +210,39 @@
     document.querySelectorAll('.menu-section').forEach((s) => io.observe(s));
   }
 
+  // The dabeli film: nothing loads until someone asks to watch it. It plays once, rests on the finished dabeli,
+  // and "Add to order" inside it adds the dabeli and closes the film so the cart bar shows.
+  const film = $('#film');
+  if (film) {
+    const video = film.querySelector('video');
+    const again = film.querySelector('.film-again');
+    const play = () => {
+      again.hidden = true;
+      video.currentTime = 0;
+      video.play().catch(() => { again.hidden = false; });
+    };
+    const toggle = () => {
+      if (video.paused) { again.hidden = true; video.play().catch(() => { again.hidden = false; }); } else video.pause();
+    };
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('[data-film]')) return;
+      if (!video.getAttribute('src')) { video.poster = video.dataset.poster; video.src = video.dataset.src; }
+      document.body.classList.add('sheet-open');
+      film.showModal();
+      play();
+    });
+    video.addEventListener('ended', () => { again.hidden = false; });
+    video.addEventListener('click', toggle);
+    video.addEventListener('keydown', (e) => {
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); }
+    });
+    again.addEventListener('click', play);
+    film.addEventListener('click', (e) => {
+      if (e.target === film || e.target.closest('[data-film-close]')) film.close();
+      else if (e.target.closest('[data-add]')) setTimeout(() => film.close(), 450);
+    });
+    film.addEventListener('close', () => { video.pause(); document.body.classList.remove('sheet-open'); });
+  }
+
   renderBar();
 })();
