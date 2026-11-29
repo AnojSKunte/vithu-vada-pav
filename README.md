@@ -31,6 +31,7 @@ npm install        # once: fonts (OFL) and the motion libraries
 npm run dev        # builds dist/ and serves it at http://localhost:4321
 npm run build      # build only
 npm run deploy     # build and publish to GitHub Pages (gh-pages branch); only with Anoj's yes
+                   # also publishes the owner presentation at /pitch/ (noindex) from ../pitch/, when that folder exists
 ```
 - **Prices, items, sections, dish photos:** `src/data/menu.json`
 - **Outlets, phones, WhatsApp numbers, claims, award, links, FSSAI, domain, the preview flag:** `src/data/site.json`

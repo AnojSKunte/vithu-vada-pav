@@ -208,6 +208,21 @@ if (site.siteUrl) writeFileSync(join(DIST, 'sitemap.xml'), `<?xml version="1.0" 
 // Cloudflare Pages caching rules
 writeFileSync(join(DIST, '_headers'), '/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=2592000\n/video/*\n  Cache-Control: public, max-age=2592000\n/*.html\n  Cache-Control: public, max-age=0, must-revalidate\n');
 
+// The sales presentation for the owner, served at /pitch/ with noindex (Anoj's yes, 29 Nov 2026). Its source is
+// the copy in the client folder (../pitch/, outside this repo); without it nothing is published here. Stop
+// publishing it once the sale is done.
+const PITCH = join(ROOT, '..', 'pitch');
+if (existsSync(join(PITCH, 'vithu-online.html'))) {
+  const out = join(DIST, 'pitch');
+  mkdirSync(out, { recursive: true });
+  const page = readFileSync(join(PITCH, 'vithu-online.html'), 'utf8');
+  writeFileSync(join(out, 'index.html'), '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+    + '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+    + '<meta name="robots" content="noindex, nofollow">\n<link rel="icon" href="../favicon.svg" type="image/svg+xml">\n'
+    + '<style>body{margin:0}img{max-width:100%}</style>\n' + page);
+  cpSync(join(PITCH, 'shots'), join(out, 'shots'), { recursive: true });
+}
+
 // Reference pages for Anoj's approval, each served at /<folder>/ with the motion libraries and fonts it uses.
 // Rejected references move to archive/ and are no longer built.
 for (const ref of []) {
