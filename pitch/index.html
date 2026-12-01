@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>body{margin:0}img{max-width:100%}</style>
+<title>Vithu Vada Pav Online</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Rozha+One&display=swap">
+<style>
+/* Layout: a stack of slide-like bands, read top to bottom while Anoj talks the owner through it. Each thing the
+   website does gets its own band in one pattern (Anoj's pick, 29 Nov): a big picture of the thing itself on the
+   left (a search, a WhatsApp order, an order slip, a QR standee, the name as a shop board), plain points on the
+   right. On phones everything is one column. Vithu yellow marks the money and the asks. */
+:root {
+  --bg: #fffcf3;          /* paper, warmed toward Vithu yellow */
+  --surface: #ffffff;
+  --fg: #16130c;
+  --muted: #5e5747;
+  --line: #e7dcc1;
+  --band: #ffb400;        /* Vithu yellow: the same in both themes */
+  --band-ink: #000000;
+  --gain: #1d7432;
+  --cost: #a3160c;
+  --phone: #16130c;
+  --wall: #efe6d2;        /* chat background */
+  --bubble: #d9fdd3;      /* the shop's own reply */
+  --bubble-ink: #111b21;
+  --display: 'Rozha One', 'Mukta', Georgia, serif;
+  --text: 'Mukta', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #120f0a; --surface: #1c1811; --fg: #f7f1e2; --muted: #bdb39c; --line: #3b3527;
+    --gain: #74d384; --cost: #ff8c80; --phone: #000000; --wall: #262117; --bubble: #144d37; --bubble-ink: #e9edef;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #120f0a; --surface: #1c1811; --fg: #f7f1e2; --muted: #bdb39c; --line: #3b3527;
+  --gain: #74d384; --cost: #ff8c80; --phone: #000000; --wall: #262117; --bubble: #144d37; --bubble-ink: #e9edef;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 400 1.0625rem/1.6 var(--text); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+h1, h2 { font-family: var(--display); font-weight: 400; line-height: 1.08; text-wrap: balance; }
+h2 { font-size: clamp(1.9rem, 4.6vw, 2.75rem); }
+h3 { font-size: 1.125rem; font-weight: 800; line-height: 1.3; }
+a { color: inherit; text-underline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+section[id] { scroll-margin-top: 8px; }
+.wrap {
+  width: 100%; max-width: 1060px; margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.band { padding-block: clamp(48px, 8vw, 88px); }
+.band + .band { border-top: 1px solid var(--line); }
+.yellow { background: var(--band); color: var(--band-ink); }
+.yellow + .band, .band + .yellow { border-top: 0; }
+.lead { font-size: clamp(1.125rem, 2.4vw, 1.3rem); max-width: 34em; margin-top: 14px; }
+.note { color: var(--muted); font-size: 0.9375rem; }
+.yellow .note { color: rgba(0, 0, 0, 0.72); }
+.phone {
+  width: 100%; max-width: 280px; height: auto; border: 7px solid var(--phone); border-radius: 30px;
+  background: var(--phone); box-shadow: 0 18px 40px rgba(40, 25, 0, 0.18);
+}
+
+/* Opening band */
+.hero-grid { display: grid; gap: 36px; align-items: center; }
+.hero .by { font-weight: 700; font-size: 0.9375rem; }
+.hero h1 { font-size: clamp(2.6rem, 8.5vw, 4.6rem); margin-top: 14px; }
+.hero .lead { margin-top: 18px; }
+.link-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 26px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 999px;
+  background: var(--band-ink); color: var(--band); font: 700 1rem/1 var(--text); text-decoration: none; border: 0; cursor: pointer;
+}
+.url { font-weight: 600; word-break: break-all; }
+.hero figure { justify-self: center; }
+@media (min-width: 820px) { .hero-grid { grid-template-columns: 1.2fr 0.8fr; } }
+
+/* Where Vithu stands */
+.two { display: grid; gap: 28px; margin-top: 28px; }
+@media (min-width: 760px) { .two { grid-template-columns: 1fr 1fr; gap: 40px; } }
+.two h3 { padding-bottom: 10px; border-bottom: 2px solid var(--fg); }
+.facts { list-style: none; padding: 0; display: grid; gap: 14px; margin-top: 14px; }
+.facts li { display: grid; gap: 2px; }
+.facts strong { font-weight: 800; }
+.stat { font-family: var(--display); font-size: 1.6rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.missing li { grid-template-columns: 12px 1fr; gap: 12px; align-items: baseline; }
+.missing li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--cost); }
+
+/* The overview, on yellow */
+.overview-list { list-style: none; padding: 0; margin-top: 26px; display: grid; gap: 10px 40px; max-width: 52em; }
+@media (min-width: 760px) { .overview-list { grid-template-columns: 1fr 1fr; } }
+.overview-list li { display: grid; grid-template-columns: 12px 1fr; gap: 12px; align-items: baseline; font-weight: 700; font-size: 1.125rem; }
+.overview-list li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--band-ink); }
+.overview-list a { text-decoration: none; }
+.overview-list a:hover { text-decoration: underline; }
+
+/* One thing per band: the picture, then plain points */
+.v-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 30px; align-items: center; }
+@media (min-width: 860px) { .v-grid { grid-template-columns: auto minmax(0, 1fr); gap: 56px; } }
+.v-pic { justify-self: start; width: 420px; max-width: 100%; display: grid; gap: 12px; justify-items: start; }
+.v-grid > .phone { justify-self: start; width: 250px; }
+.points { list-style: none; padding: 0; display: grid; gap: 12px; }
+.points li { display: grid; grid-template-columns: 12px 1fr; gap: 12px; align-items: baseline; }
+.points li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--band); box-shadow: 0 0 0 1.5px var(--fg); }
+.points strong { font-weight: 800; }
+.tag { padding: 8px 16px; border: 2px solid var(--band); border-radius: 999px; background: var(--band-ink); color: var(--band); font-weight: 800; }
+
+/* A phone search */
+.search {
+  width: 100%; display: grid; gap: 14px; padding: 18px; border: 2px solid var(--fg); border-radius: 20px;
+  background: var(--surface); box-shadow: 0 14px 30px rgba(40, 25, 0, 0.12);
+}
+.search-bar { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border: 2px solid var(--line); border-radius: 999px; font-size: 1.125rem; font-weight: 600; }
+.search-bar svg { width: 20px; height: 20px; flex: none; }
+.hit { display: grid; gap: 4px; padding: 0 4px; }
+.hit-url { font-size: 0.9375rem; font-weight: 700; color: var(--muted); }
+.hit-title { font: 400 1.45rem/1.15 var(--display); }
+.hit-text { font-size: 0.9375rem; line-height: 1.45; color: var(--muted); }
+.hit-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.hit-btns span { padding: 5px 14px; border-radius: 999px; background: var(--band); color: var(--band-ink); font-size: 0.9375rem; font-weight: 700; }
+
+/* A WhatsApp order */
+.chat { width: 100%; display: grid; gap: 10px; padding: 16px; border-radius: 22px; background: var(--wall); box-shadow: 0 14px 30px rgba(40, 25, 0, 0.12); }
+.chat-head { justify-self: center; padding: 2px 12px; border-radius: 8px; background: var(--surface); color: var(--muted); font-size: 0.8125rem; font-weight: 700; }
+.bubble {
+  justify-self: start; max-width: 94%; display: grid; gap: 6px; padding: 10px 14px; border-radius: 4px 16px 16px 16px;
+  background: var(--surface); color: var(--fg); line-height: 1.4; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.12);
+}
+.bubble.out { justify-self: end; border-radius: 16px 4px 16px 16px; background: var(--bubble); color: var(--bubble-ink); }
+
+/* An office order slip: paper in both themes */
+.slip {
+  width: 100%; max-width: 360px; display: grid; gap: 10px; padding: 22px 22px 18px; border-top: 10px solid var(--band);
+  border-radius: 8px; background: #fffdf7; color: #16130c; box-shadow: 0 14px 30px rgba(40, 25, 0, 0.2);
+}
+.slip-title { font: 400 1.7rem/1.1 var(--display); }
+.slip-sub { color: #5e5747; font-size: 0.9375rem; line-height: 1.45; }
+.slip-rows { display: grid; gap: 6px; padding: 10px 0; border-top: 2px dashed #b9ab88; border-bottom: 2px dashed #b9ab88; }
+.slip-rows p, .slip-total { display: flex; justify-content: space-between; gap: 12px; }
+.slip-rows span:last-child { font-weight: 700; font-variant-numeric: tabular-nums; }
+.slip-total { align-items: baseline; font-weight: 800; }
+.slip-total span:last-child { font: 400 2.5rem/1 var(--display); font-variant-numeric: tabular-nums; }
+
+/* A QR standee for the counter */
+.standee {
+  width: 290px; max-width: 100%; display: grid; gap: 14px; justify-items: center; padding: 22px 22px 18px; border-radius: 22px;
+  background: var(--band); color: var(--band-ink); text-align: center; box-shadow: 0 14px 30px rgba(40, 25, 0, 0.22);
+}
+.standee-top { font: 400 1.45rem/1.15 var(--display); }
+.qr { width: 200px; max-width: 100%; height: auto; border-radius: 12px; }
+.standee-name { font-weight: 800; }
+
+/* The name, drawn as a shop board */
+.board {
+  justify-self: start; max-width: 100%; padding: 20px 28px 16px; border: 3px solid var(--band); border-radius: 14px;
+  background: #000000; color: var(--band); font: 400 clamp(1.9rem, 7vw, 3.1rem)/1.05 var(--display); overflow-wrap: anywhere;
+  box-shadow: 0 14px 30px rgba(40, 25, 0, 0.22);
+}
+
+/* Delivery areas */
+.radius { justify-self: start; width: 440px; max-width: 100%; height: auto; color: var(--fg); }
+.radius .area { fill: var(--band); fill-opacity: 0.22; stroke: currentColor; stroke-width: 2; stroke-dasharray: 7 7; }
+.radius .reach { stroke: currentColor; stroke-width: 2; }
+.radius .pin { fill: var(--band); stroke: currentColor; stroke-width: 4; }
+.radius text { fill: currentColor; font-family: var(--text); paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+.radius .place { font-size: 18px; font-weight: 800; }
+.radius .km { font-size: 16px; font-weight: 700; }
+.try { margin-top: clamp(40px, 6vw, 56px); padding-top: 18px; border-top: 2px solid var(--fg); font: 400 clamp(1.5rem, 3.4vw, 1.9rem)/1.15 var(--display); }
+
+/* Order choice: delivery or pickup */
+.choose { width: 100%; display: grid; gap: 12px; padding: 18px; border: 2px solid var(--fg); border-radius: 20px; background: var(--surface); box-shadow: 0 14px 30px rgba(40, 25, 0, 0.12); }
+.choose-q { font: 400 1.35rem/1.2 var(--display); }
+.opt { display: grid; gap: 2px; padding: 12px 16px; border: 2px solid var(--fg); border-left: 8px solid var(--band); border-radius: 14px; }
+.opt-name { font: 400 1.5rem/1.1 var(--display); }
+.opt-text { font-size: 0.9375rem; color: var(--muted); }
+.choose-total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 0.9375rem; }
+.choose-total b { font: 400 1.4rem/1 var(--display); font-variant-numeric: tabular-nums; }
+
+/* The report page */
+.dash { width: 100%; display: grid; gap: 10px; padding: 18px; border: 2px solid var(--fg); border-radius: 20px; background: var(--surface); box-shadow: 0 14px 30px rgba(40, 25, 0, 0.12); }
+.dash-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font: 400 1.3rem/1.2 var(--display); }
+.dash-ex { flex: none; padding: 4px 9px; border-radius: 999px; background: var(--line); color: var(--fg); font: 700 0.75rem/1 var(--text); }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.kpis p { display: grid; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.kpis b { font: 400 1.35rem/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.kpis span { font-size: 0.8125rem; color: var(--muted); }
+.dash-sub { margin-top: 4px; font-size: 0.9375rem; font-weight: 800; }
+.hbars { display: grid; gap: 6px; }
+.hbars p { display: grid; grid-template-columns: minmax(0, 1fr) 84px 42px; gap: 10px; align-items: center; font-size: 0.875rem; }
+.hbars span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hbars i { height: 10px; border-radius: 999px; background: linear-gradient(var(--band), var(--band)) 0 0 / var(--w) 100% no-repeat, var(--line); }
+.hbars b { text-align: right; font-variant-numeric: tabular-nums; }
+.dash-foot { padding-top: 8px; border-top: 1px solid var(--line); font-size: 0.875rem; font-weight: 700; }
+
+/* Delivery payout bars */
+.payout { width: 100%; display: grid; gap: 16px; padding: 20px; border: 2px solid var(--fg); border-radius: 20px; background: var(--surface); box-shadow: 0 14px 30px rgba(40, 25, 0, 0.12); }
+.payout-title { font: 400 1.35rem/1.2 var(--display); }
+.bar-row { display: grid; gap: 6px; }
+.bar-label { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-weight: 700; }
+.bar-label .amt { font: 400 1.5rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.bar { height: 16px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 999px; background: var(--muted); }
+.yours .bar i { background: var(--band); }
+.bar-note { font-size: 0.875rem; color: var(--muted); }
+.v-side { display: grid; gap: 22px; }
+
+/* How an order arrives */
+.steps { list-style: none; padding: 0; display: grid; gap: 34px; margin-top: 32px; counter-reset: step; }
+@media (min-width: 820px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 28px; } }
+.steps li { display: grid; gap: 14px; justify-items: start; counter-increment: step; min-width: 0; }
+.steps li::before {
+  content: counter(step); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: var(--band); color: var(--band-ink); font: 400 1.35rem/1 var(--display);
+}
+.steps .phone { max-width: 250px; }
+@media (max-width: 600px) { .steps .phone, .v-grid > .phone { max-width: 210px; } .hero .phone { max-width: 230px; } }
+
+/* Calculator: tap − and + */
+.sim-grid { display: grid; gap: 28px; margin-top: 28px; align-items: start; }
+@media (min-width: 900px) { .sim-grid { grid-template-columns: 1.1fr 0.9fr; gap: 44px; } }
+.q { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; padding: 16px 0; border-top: 1px solid var(--line); }
+.qs > .q:first-child { border-top: 0; padding-top: 0; }
+.q-text { font-weight: 700; line-height: 1.3; }
+.q-text small { display: block; margin-top: 3px; font-weight: 400; font-size: 0.875rem; color: var(--muted); }
+.stepper { display: inline-grid; grid-template-columns: 46px minmax(78px, auto) 46px; align-items: center; border: 2px solid var(--fg); border-radius: 999px; }
+.stepper button {
+  width: 46px; height: 46px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; color: var(--fg); font: 700 1.6rem/1 var(--text); cursor: pointer; touch-action: manipulation;
+}
+.stepper button:hover:not(:disabled) { background: var(--line); }
+.stepper button:disabled { opacity: 0.28; cursor: default; }
+.stepper output { padding: 0 4px; text-align: center; font: 400 1.4rem/1 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chips { display: flex; gap: 8px; }
+.chips label { position: relative; display: block; }
+.chips input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chips span {
+  display: grid; place-items: center; min-width: 56px; height: 46px; padding: 0 12px; border: 2px solid var(--fg);
+  border-radius: 999px; font-weight: 800; font-variant-numeric: tabular-nums;
+}
+.chips input:checked + span { background: var(--fg); color: var(--bg); }
+.chips input:focus-visible + span { outline: 3px solid var(--fg); outline-offset: 3px; }
+.result { background: var(--band); color: var(--band-ink); border-radius: 18px; padding: 24px; display: grid; gap: 14px; }
+@media (min-width: 900px) { .result { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); } }
+.result .r-label, .result .per { font-weight: 700; }
+.result .big { display: block; font-family: var(--display); font-size: clamp(2.6rem, 8vw, 3.4rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.rows { display: grid; gap: 8px; }
+.rows div { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid rgba(0, 0, 0, 0.18); padding-top: 8px; }
+.rows dt { min-width: 0; }
+.rows dd { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.keep { border-top: 2px solid var(--band-ink); padding-top: 12px; font-weight: 700; }
+.keep strong { font-family: var(--display); font-weight: 400; font-size: 1.7rem; font-variant-numeric: tabular-nums; }
+.year { font-weight: 600; }
+.sim-foot { margin-top: 18px; max-width: 46em; }
+.compact {
+  display: none; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; margin: 18px 0 0;
+  background: var(--band); color: var(--band-ink); border-radius: 12px; padding: 10px 14px; font-weight: 700;
+  box-shadow: 0 6px 16px rgba(40, 25, 0, 0.18);
+}
+.compact strong { font-family: var(--display); font-weight: 400; font-size: 1.35rem; }
+@media (max-width: 899px) { .compact { display: block; } }
+
+/* Delivery: try it */
+.mini { border: 2px solid var(--fg); border-radius: 18px; padding: 8px 18px 18px; display: grid; }
+.mini .q { padding: 12px 0; border-top: 0; }
+.mini-out { border-top: 2px solid var(--fg); padding-top: 12px; margin-top: 4px; font-weight: 700; }
+.mini-out strong { font: 400 1.6rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.mini-out.up strong { color: var(--gain); }
+.mini-out.down strong { color: var(--cost); }
+.mini .note { margin-top: 8px; }
+
+/* Questions */
+.faq { margin-top: 26px; max-width: 46em; }
+.faq div { padding: 16px 0; border-top: 1px solid var(--line); }
+.faq div:first-child { border-top: 2px solid var(--fg); }
+.faq dt { font-weight: 800; font-size: 1.125rem; line-height: 1.35; }
+.faq dd { margin-top: 4px; color: var(--muted); }
+
+/* Add later */
+.extras { margin-top: 28px; gap: 18px 40px; }
+@media (min-width: 760px) { .extras { grid-template-columns: 1fr 1fr; } }
+
+/* The package: closed until Anoj opens it */
+.package { max-width: 52em; border: 2px solid var(--fg); border-radius: 18px; background: var(--surface); }
+.package summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 22px; cursor: pointer;
+  list-style: none; font: 400 clamp(1.6rem, 4vw, 2.1rem)/1.1 var(--display);
+}
+.package summary::-webkit-details-marker { display: none; }
+.package summary::after { content: "+"; font: 700 1.9rem/1 var(--text); }
+.package[open] summary::after { content: "\2212"; }
+.package .inner { display: grid; gap: 16px; padding: 0 22px 22px; }
+.price-rows div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 18px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+.price-rows dt { font-weight: 800; }
+.price-rows dt small { display: block; margin-top: 2px; font-weight: 400; font-size: 0.9375rem; color: var(--muted); }
+.price-rows dd { font-weight: 800; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.price-in { display: inline-flex; align-items: center; gap: 6px; }
+.price-in input {
+  width: 7.2em; padding: 8px 10px; border: 2px solid var(--fg); border-radius: 10px; background: var(--bg); color: var(--fg);
+  font: 800 1.0625rem/1.2 var(--text); text-align: right;
+}
+@media (max-width: 520px) { .price-rows div { grid-template-columns: 1fr; } .price-rows dd { text-align: left; } }
+.payback { font-weight: 800; font-size: 1.125rem; }
+.payback:empty { display: none; }
+
+/* Go live */
+.ask { list-style: none; padding: 0; display: grid; gap: 12px; margin-top: 26px; max-width: 46em; }
+.ask li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; align-items: start; font-weight: 600; }
+.ask li::before { content: ""; width: 22px; height: 22px; margin-top: 3px; border: 2.5px solid var(--band-ink); border-radius: 6px; }
+
+/* Sources */
+.sources { font-size: 0.875rem; color: var(--muted); }
+.sources h2 { font-family: var(--text); font-weight: 800; font-size: 1rem; color: var(--fg); }
+.sources ul { padding-left: 1.1em; display: grid; gap: 4px; margin-top: 10px; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .btn, .stepper button { transition: transform 0.12s ease, background-color 0.12s ease; }
+  .btn:active, .stepper button:active:not(:disabled) { transform: scale(0.94); }
+}
+</style>
+
+<header class="band yellow hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="by">Prepared by Anoj for Vithu Vada Pav, 29 November 2026</p>
+      <h1>Vithu Vada Pav, online.</h1>
+      <p class="lead">Your own website is ready. Open it on your phone and take a look.</p>
+      <div class="link-row">
+        <a class="btn" href="https://anojskunte.github.io/vithu-vada-pav/" target="_blank" rel="noopener">Open the website</a>
+        <span class="url">anojskunte.github.io/vithu-vada-pav</span>
+      </div>
+      <p class="note" style="margin-top:12px">A preview link for now. At launch it moves to your own name: vithuvadapav.in</p>
+    </div>
+    <figure><img class="phone" src="shots/hero.jpg" width="560" height="1212" alt="The website's opening screen on a phone: a vada pav and the line Mumbai's vada pav, now in Kondapur and HITEC City."></figure>
+  </div>
+</header>
+
+<section class="band" aria-labelledby="today-title">
+  <div class="wrap">
+    <h2 id="today-title">Where Vithu stands today</h2>
+    <p class="lead">People love your food. But online, they can find you only through apps and listing sites.</p>
+    <div class="two">
+      <div>
+        <h3>Customers love Vithu</h3>
+        <ul class="facts">
+          <li><span class="stat">4.6 ★</span><span>on Zomato, Kondapur</span></li>
+          <li><span class="stat">4.5 ★</span><span>on Justdial, from about 980 people</span></li>
+          <li><strong>Zomato's Top 10</strong><span>for fast food and street food in Hyderabad</span></li>
+          <li><strong>Deccan Herald</strong><span>lists Vithu among Hyderabad's best vada pav places</span></li>
+          <li><strong>Favourites</strong><span>Amul cheese vada pav, pav bhaji, misal pav</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Hard to find online</h3>
+        <ul class="facts missing">
+          <li>No website of your own</li>
+          <li>Your HITEC City shop: nothing comes up online</li>
+          <li>Different timings on different sites</li>
+          <li>No Instagram page</li>
+        </ul>
+        <p class="note" style="margin-top:14px">An old Zomato page at your former address also still shows up. Checked on 29 November 2026.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band yellow" aria-labelledby="does-title">
+  <div class="wrap">
+    <h2 id="does-title">What your website does for you</h2>
+    <p class="lead">Your regulars already know you. The website brings the people who don't know you yet.</p>
+    <ul class="overview-list">
+      <li><a href="#google">New customers find you on Google</a></li>
+      <li><a href="#order">Order online: delivery or pickup</a></li>
+      <li><a href="#office">Big orders from offices and parties</a></li>
+      <li><a href="#food">Your food, looking its best</a></li>
+      <li><a href="#link">One link and a QR code</a></li>
+      <li><a href="#name">Your own name on the internet</a></li>
+      <li><a href="#care">We look after it for you</a></li>
+      <li><a href="#report">Know what sells</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="google" aria-labelledby="google-title">
+  <div class="wrap">
+    <h2 id="google-title">New customers find you on Google</h2>
+    <p class="lead">When someone nearby searches for vada pav, your website helps Google show Vithu.</p>
+    <div class="v-grid">
+      <div class="v-pic">
+        <div class="search" role="img" aria-label="An example phone search for vada pav near me that shows Vithu's own website, with Menu, Directions and Order buttons.">
+          <p class="search-bar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>vada pav near me</p>
+          <div class="hit">
+            <p class="hit-url">vithuvadapav.in</p>
+            <p class="hit-title">Vithu Vada Pav, Kondapur and HITEC City</p>
+            <p class="hit-text">Mumbai vada pav, misal pav, pav bhaji and chaat. Menu with prices, photos and directions.</p>
+            <p class="hit-btns"><span>Menu</span><span>Directions</span><span>Order</span></p>
+          </div>
+        </div>
+      </div>
+      <ul class="points">
+        <li><span>Office staff and families in Kondapur and HITEC City search on their phones for food nearby.</span></li>
+        <li><span>Your website shows them your menu, photos, prices and the way to your shop.</span></li>
+        <li><span>Your HITEC City shop, which can't be found online today, is on it too.</span></li>
+        <li><span>People see your own page, not only Zomato and Justdial.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="order" aria-labelledby="order-title">
+  <div class="wrap">
+    <h2 id="order-title">Order online: delivery or pickup</h2>
+    <p class="lead">Customers order on your website and choose how they get it. Either way, you keep more than on the apps.</p>
+    <div class="v-grid">
+      <div class="v-pic">
+        <div class="choose" role="img" aria-label="An example of the choice on the website: Delivery, to your door by Vithu's delivery partner, or Pickup, ready at the counter in Kondapur or HITEC City. The order is 2 Mumbai Vada Pav, 1 Misal Pav and 1 Dabeli, ₹315.">
+          <p class="choose-q">How do you want your order?</p>
+          <div class="opt"><p class="opt-name">Delivery</p><p class="opt-text">To your door, by our delivery partner</p></div>
+          <div class="opt"><p class="opt-name">Pickup</p><p class="opt-text">Ready at the counter in Kondapur or HITEC City</p></div>
+          <p class="choose-total"><span>2 × Mumbai Vada Pav, 1 × Misal Pav, 1 × Dabeli</span><b>₹315</b></p>
+        </div>
+        <p class="tag">5% on delivery, 0% on pickup</p>
+      </div>
+      <ul class="points">
+        <li><span>Customers pick dishes on your website, then choose Delivery or Pickup.</span></li>
+        <li><span><strong>Delivery:</strong> the order goes to your low-commission partner with the address. They keep 5%; Zomato and Swiggy keep about a quarter.</span></li>
+        <li><span><strong>Pickup:</strong> the order comes to your WhatsApp, and the full amount is yours. No commission at all.</span></li>
+        <li><span>You get every customer's number, which the apps keep to themselves.</span></li>
+        <li><span>Pickup works today. Delivery starts once we connect your partner.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="office" aria-labelledby="office-title">
+  <div class="wrap">
+    <h2 id="office-title">Big orders from offices and parties</h2>
+    <p class="lead">One form on your website brings orders for 20, 40 or 100 people.</p>
+    <div class="v-grid">
+      <div class="v-pic">
+        <div class="slip" role="img" aria-label="An example office order: team snacks for 40 people on Friday at 4:30 pm. 40 Mumbai Vada Pav ₹1,800 and 40 Masala Tea ₹1,000, total ₹2,800.">
+          <p class="slip-title">Office order</p>
+          <p class="slip-sub">Team snacks for 40 people<br>Friday, 4:30 pm</p>
+          <div class="slip-rows">
+            <p><span>40 × Mumbai Vada Pav</span><span>₹1,800</span></p>
+            <p><span>40 × Masala Tea</span><span>₹1,000</span></p>
+          </div>
+          <p class="slip-total"><span>Total</span><span>₹2,800</span></p>
+        </div>
+      </div>
+      <ul class="points">
+        <li><span>Offices in HITEC City and Kondapur order snacks for whole teams.</span></li>
+        <li><span>Birthdays, pujas and parties too.</span></li>
+        <li><span>They fill one short form, and it comes to your WhatsApp with the date and the number of people.</span></li>
+        <li><span>You call back with the price. <strong>One order like this is ₹2,800.</strong></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="food" aria-labelledby="food-title">
+  <div class="wrap">
+    <h2 id="food-title">Your food, looking its best</h2>
+    <p class="lead">Customers see your dishes before they order.</p>
+    <div class="v-grid">
+      <img class="phone" src="shots/film.jpg" width="560" height="1212" loading="lazy" alt="The dabeli video on the website, on a phone, ending with an Add to order button.">
+      <ul class="points">
+        <li><span>A photo of every dish on your menu.</span></li>
+        <li><span>A 9-second video of your dabeli being made.</span></li>
+        <li><span>Customers watch it and tap Add to order.</span></li>
+        <li><span>Made from photos of your own dishes, and you OK each one before launch.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="link" aria-labelledby="link-title">
+  <div class="wrap">
+    <h2 id="link-title">One link and a QR code</h2>
+    <p class="lead">Menu, prices, both shops and timings, all in one link.</p>
+    <div class="v-grid">
+      <div class="v-pic">
+        <div class="standee">
+          <p class="standee-top">Scan for our menu and orders</p>
+          <svg class="qr" viewBox="0 0 41 41" shape-rendering="crispEdges" role="img" aria-label="QR code that opens the Vithu Vada Pav website"><rect width="41" height="41" fill="#fff"/><path fill="#000" d="M4 4h7v1h-7zM14 4h2v1h-2zM17 4h2v1h-2zM20 4h1v1h-1zM23 4h3v1h-3zM27 4h1v1h-1zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM17 5h1v1h-1zM19 5h3v1h-3zM27 5h2v1h-2zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h2v1h-2zM15 6h1v1h-1zM17 6h2v1h-2zM20 6h1v1h-1zM23 6h1v1h-1zM27 6h1v1h-1zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM13 7h1v1h-1zM17 7h4v1h-4zM22 7h2v1h-2zM26 7h1v1h-1zM28 7h1v1h-1zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM15 8h2v1h-2zM18 8h1v1h-1zM20 8h2v1h-2zM24 8h2v1h-2zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM18 9h3v1h-3zM22 9h5v1h-5zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM13 11h1v1h-1zM19 11h3v1h-3zM23 11h1v1h-1zM26 11h1v1h-1zM28 11h1v1h-1zM5 12h3v1h-3zM9 12h2v1h-2zM14 12h2v1h-2zM17 12h1v1h-1zM20 12h3v1h-3zM25 12h1v1h-1zM28 12h1v1h-1zM34 12h2v1h-2zM5 13h1v1h-1zM7 13h2v1h-2zM12 13h1v1h-1zM15 13h1v1h-1zM18 13h2v1h-2zM21 13h7v1h-7zM30 13h2v1h-2zM33 13h2v1h-2zM36 13h1v1h-1zM5 14h1v1h-1zM9 14h2v1h-2zM15 14h2v1h-2zM18 14h1v1h-1zM22 14h1v1h-1zM26 14h2v1h-2zM31 14h3v1h-3zM36 14h1v1h-1zM4 15h3v1h-3zM8 15h1v1h-1zM11 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM20 15h2v1h-2zM24 15h1v1h-1zM26 15h2v1h-2zM31 15h1v1h-1zM33 15h1v1h-1zM35 15h2v1h-2zM5 16h2v1h-2zM9 16h5v1h-5zM16 16h1v1h-1zM19 16h2v1h-2zM26 16h2v1h-2zM29 16h1v1h-1zM31 16h3v1h-3zM5 17h1v1h-1zM8 17h2v1h-2zM11 17h3v1h-3zM15 17h2v1h-2zM18 17h3v1h-3zM23 17h2v1h-2zM28 17h2v1h-2zM31 17h1v1h-1zM34 17h2v1h-2zM4 18h1v1h-1zM6 18h7v1h-7zM14 18h1v1h-1zM18 18h3v1h-3zM23 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM34 18h1v1h-1zM7 19h1v1h-1zM11 19h2v1h-2zM17 19h3v1h-3zM22 19h5v1h-5zM29 19h2v1h-2zM33 19h2v1h-2zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM13 20h3v1h-3zM17 20h2v1h-2zM21 20h2v1h-2zM24 20h3v1h-3zM29 20h2v1h-2zM32 20h3v1h-3zM5 21h5v1h-5zM11 21h3v1h-3zM20 21h1v1h-1zM24 21h1v1h-1zM26 21h5v1h-5zM32 21h2v1h-2zM35 21h2v1h-2zM4 22h4v1h-4zM10 22h1v1h-1zM12 22h2v1h-2zM15 22h8v1h-8zM25 22h1v1h-1zM29 22h1v1h-1zM31 22h2v1h-2zM34 22h2v1h-2zM4 23h2v1h-2zM7 23h1v1h-1zM11 23h1v1h-1zM14 23h1v1h-1zM16 23h4v1h-4zM21 23h3v1h-3zM26 23h1v1h-1zM28 23h1v1h-1zM30 23h1v1h-1zM32 23h1v1h-1zM35 23h2v1h-2zM4 24h3v1h-3zM8 24h3v1h-3zM16 24h3v1h-3zM20 24h3v1h-3zM24 24h4v1h-4zM31 24h1v1h-1zM33 24h2v1h-2zM4 25h1v1h-1zM8 25h2v1h-2zM11 25h3v1h-3zM17 25h1v1h-1zM19 25h2v1h-2zM23 25h2v1h-2zM27 25h2v1h-2zM30 25h1v1h-1zM36 25h1v1h-1zM7 26h2v1h-2zM10 26h2v1h-2zM13 26h2v1h-2zM16 26h1v1h-1zM19 26h2v1h-2zM25 26h4v1h-4zM30 26h3v1h-3zM35 26h2v1h-2zM5 27h2v1h-2zM8 27h2v1h-2zM15 27h3v1h-3zM22 27h2v1h-2zM26 27h1v1h-1zM28 27h1v1h-1zM31 27h1v1h-1zM33 27h1v1h-1zM35 27h1v1h-1zM4 28h1v1h-1zM6 28h2v1h-2zM10 28h2v1h-2zM13 28h3v1h-3zM17 28h1v1h-1zM26 28h1v1h-1zM28 28h5v1h-5zM35 28h2v1h-2zM12 29h1v1h-1zM15 29h1v1h-1zM17 29h1v1h-1zM20 29h1v1h-1zM23 29h6v1h-6zM32 29h2v1h-2zM35 29h1v1h-1zM4 30h7v1h-7zM13 30h2v1h-2zM16 30h1v1h-1zM19 30h1v1h-1zM23 30h2v1h-2zM27 30h2v1h-2zM30 30h1v1h-1zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h3v1h-3zM17 31h4v1h-4zM24 31h5v1h-5zM32 31h3v1h-3zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM14 32h2v1h-2zM18 32h1v1h-1zM22 32h1v1h-1zM24 32h9v1h-9zM34 32h1v1h-1zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM12 33h4v1h-4zM19 33h3v1h-3zM24 33h1v1h-1zM28 33h1v1h-1zM31 33h1v1h-1zM33 33h4v1h-4zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM12 34h1v1h-1zM25 34h3v1h-3zM30 34h2v1h-2zM33 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM12 35h1v1h-1zM15 35h4v1h-4zM20 35h1v1h-1zM22 35h1v1h-1zM24 35h1v1h-1zM28 35h1v1h-1zM31 35h3v1h-3zM36 35h1v1h-1zM4 36h7v1h-7zM13 36h1v1h-1zM16 36h1v1h-1zM18 36h2v1h-2zM22 36h2v1h-2zM25 36h1v1h-1zM27 36h1v1h-1zM29 36h1v1h-1zM32 36h1v1h-1zM34 36h1v1h-1z"/></svg>
+          <p class="standee-name">Vithu Vada Pav</p>
+        </div>
+        <p class="note">This QR code works now. Point your phone camera at it.</p>
+      </div>
+      <ul class="points">
+        <li><span>Share the link in WhatsApp groups and on your status.</span></li>
+        <li><span>A QR code for your counter and parcel bags. I make it; you print it at any shop.</span></li>
+        <li><span>Customers scan it while they wait, and order ahead next time.</span></li>
+        <li><span>The right timings for both shops, in one place.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="name" aria-labelledby="name-title">
+  <div class="wrap">
+    <h2 id="name-title">Your own name on the internet</h2>
+    <p class="lead">Like your shop board, but online. Customers type it and land on your menu.</p>
+    <div class="v-grid">
+      <p class="board">vithuvadapav.in</p>
+      <ul class="points">
+        <li><span>Easy to remember: put it on your board, bills, parcel bags and Instagram.</span></li>
+        <li><span>Booked in your shop's name, so it belongs to you, not to an app.</span></li>
+        <li><span>It renews once a year, and I take care of it.</span></li>
+        <li><span><strong>Both vithuvadapav.in and vithuvadapav.com were free on 29 November 2026.</strong> Names go to whoever books first.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="care" aria-labelledby="care-title">
+  <div class="wrap">
+    <h2 id="care-title">We look after it for you</h2>
+    <p class="lead">Your website stays online and up to date. You just send a message.</p>
+    <div class="v-grid">
+      <div class="v-pic">
+        <div class="chat" role="img" aria-label="An example WhatsApp chat: the shop writes Misal Pav is ₹170 from Monday, please change it, and the reply says Done, your website shows ₹170 now.">
+          <p class="chat-head">You and Anoj, on WhatsApp</p>
+          <div class="bubble out"><p>Misal Pav is ₹170 from Monday. Please change it.</p></div>
+          <div class="bubble"><p>Done. Your website shows ₹170 now.</p></div>
+        </div>
+        <p class="tag">No hosting charges</p>
+      </div>
+      <ul class="points">
+        <li><span>Your website stays online day and night, with no hosting charges.</span></li>
+        <li><span>New dish, new price or new timings? Send a WhatsApp message and it's updated.</span></li>
+        <li><span>Festival offers, new photos and new features when you want them.</span></li>
+        <li><span>I check that it keeps working, on every phone.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="report" aria-labelledby="report-title">
+  <div class="wrap">
+    <h2 id="report-title">Know what sells</h2>
+    <p class="lead">A simple page on your phone shows what your website orders tell you.</p>
+    <div class="v-grid">
+      <div class="v-pic">
+        <div class="dash" role="img" aria-label="An example report page with made-up numbers: 1,240 visits, 310 orders and 3 office orders this month; top dishes Amul Cheese Vada Pav, Misal Pav, Butter Pav Bhaji and Dabeli; orders from Kondapur, HITEC City, Madhapur and Gachibowli; busiest time 5 pm to 7 pm.">
+          <p class="dash-head"><span>Your website this month</span><span class="dash-ex">Example</span></p>
+          <div class="kpis"><p><b>1,240</b><span>visits</span></p><p><b>310</b><span>orders</span></p><p><b>3</b><span>office orders</span></p></div>
+          <p class="dash-sub">Top dishes</p>
+          <div class="hbars">
+            <p><span>Amul Cheese Vada Pav</span><i style="--w:100%"></i><b>142</b></p>
+            <p><span>Misal Pav</span><i style="--w:68%"></i><b>96</b></p>
+            <p><span>Butter Pav Bhaji</span><i style="--w:57%"></i><b>81</b></p>
+            <p><span>Dabeli</span><i style="--w:45%"></i><b>64</b></p>
+          </div>
+          <p class="dash-sub">Where orders come from</p>
+          <div class="hbars">
+            <p><span>Kondapur</span><i style="--w:100%"></i><b>46%</b></p>
+            <p><span>HITEC City</span><i style="--w:67%"></i><b>31%</b></p>
+            <p><span>Madhapur</span><i style="--w:33%"></i><b>15%</b></p>
+            <p><span>Gachibowli</span><i style="--w:17%"></i><b>8%</b></p>
+          </div>
+          <p class="dash-foot">Busiest time: 5 pm to 7 pm</p>
+        </div>
+      </div>
+      <ul class="points">
+        <li><span>Which dishes sell most, and which don't.</span></li>
+        <li><span>Which areas your orders come from, to plan delivery and offers.</span></li>
+        <li><span>Your busiest hours, to plan staff and stock.</span></li>
+        <li><span>How many people opened your website, and how many ordered.</span></li>
+        <li><span>It counts the orders and visits on your website, not the apps or the counter.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="how-title">
+  <div class="wrap">
+    <h2 id="how-title">How an order reaches you</h2>
+    <ol class="steps">
+      <li><h3>The customer picks dishes</h3><img class="phone" src="shots/menu.jpg" width="560" height="1212" loading="lazy" alt="The menu on a phone, with dish photos, prices and Add to order buttons."></li>
+      <li><h3>Chooses the shop to pick up from</h3><img class="phone" src="shots/order.jpg" width="560" height="1212" loading="lazy" alt="The order on a phone: 2 vada pav, a misal pav and a dabeli, total ₹315, pickup from Kondapur."></li>
+      <li><h3>The order comes on your WhatsApp</h3><img class="phone" src="shots/message.jpg" width="560" height="1212" loading="lazy" alt="The WhatsApp message the shop receives, with each dish, the total, the customer's name and a note."></li>
+    </ol>
+    <p class="note" style="margin-top:22px">No app to download and no login. It works on any phone. Delivery orders will come the same way, with the address, once your partner is connected.</p>
+  </div>
+</section>
+
+<section class="band" id="calculator" aria-labelledby="calc-title">
+  <div class="wrap">
+    <h2 id="calc-title">What the website can bring you</h2>
+    <p class="lead">Tap − or + to try your own numbers. Even a few extra customers a day add up.</p>
+    <p class="compact" aria-hidden="true">Extra sales: <strong data-out="sales">₹26,400</strong> a month</p>
+    <div class="sim-grid">
+      <div class="qs">
+        <div class="q">
+          <p class="q-text" id="cust-q">Extra customers a day<small>who found you through the website</small></p>
+          <div class="stepper" role="group" aria-labelledby="cust-q"><button type="button" data-step="cust" data-dir="-1" aria-label="Fewer customers">−</button><output id="cust-out" aria-live="polite">5</output><button type="button" data-step="cust" data-dir="1" aria-label="More customers">+</button></div>
+        </div>
+        <div class="q">
+          <p class="q-text" id="spend-q">Each one spends</p>
+          <div class="stepper" role="group" aria-labelledby="spend-q"><button type="button" data-step="spend" data-dir="-1" aria-label="Spends less">−</button><output id="spend-out" aria-live="polite">₹120</output><button type="button" data-step="spend" data-dir="1" aria-label="Spends more">+</button></div>
+        </div>
+        <div class="q">
+          <p class="q-text" id="office-q">Office or party orders a month</p>
+          <div class="stepper" role="group" aria-labelledby="office-q"><button type="button" data-step="office" data-dir="-1" aria-label="Fewer office orders">−</button><output id="office-out" aria-live="polite">3</output><button type="button" data-step="office" data-dir="1" aria-label="More office orders">+</button></div>
+        </div>
+        <div class="q">
+          <p class="q-text" id="officeValue-q">Each office or party order<small>40 vada pav with masala tea is ₹2,800</small></p>
+          <div class="stepper" role="group" aria-labelledby="officeValue-q"><button type="button" data-step="officeValue" data-dir="-1" aria-label="Smaller office order">−</button><output id="officeValue-out" aria-live="polite">₹2,800</output><button type="button" data-step="officeValue" data-dir="1" aria-label="Bigger office order">+</button></div>
+        </div>
+        <div class="q">
+          <p class="q-text" id="keep-q">Of every ₹100 you sell, you keep<small>after food and packing</small></p>
+          <div class="chips" role="radiogroup" aria-labelledby="keep-q">
+            <label><input type="radio" name="keep" value="30"><span>₹30</span></label>
+            <label><input type="radio" name="keep" value="40" checked><span>₹40</span></label>
+            <label><input type="radio" name="keep" value="50"><span>₹50</span></label>
+          </div>
+        </div>
+      </div>
+      <aside class="result" aria-labelledby="result-title">
+        <p class="r-label" id="result-title">Extra sales every month</p>
+        <p aria-live="polite"><span class="big" data-out="sales">₹26,400</span></p>
+        <dl class="rows">
+          <div><dt>From extra customers</dt><dd data-out="custSales">₹18,000</dd></div>
+          <div><dt>From office and party orders</dt><dd data-out="officeSales">₹8,400</dd></div>
+        </dl>
+        <p class="keep">You keep about <strong data-out="profit">₹10,560</strong> a month</p>
+        <p class="year">In one year: <span data-out="profitYear">₹1,26,720</span> extra in your pocket</p>
+      </aside>
+    </div>
+    <p class="note sim-foot">An estimate for a 30-day month. The website brings customers when people see it: on Google Maps, on the QR code at your counter and on WhatsApp.</p>
+  </div>
+</section>
+
+<section class="band" id="partner" aria-labelledby="partner-title">
+  <div class="wrap">
+    <h2 id="partner-title">Delivery through your partner: what you keep</h2>
+    <p class="lead">On every delivery order from your website, you keep more than on Zomato or Swiggy.</p>
+    <div class="v-grid">
+      <div class="v-pic">
+        <div class="payout" role="img" aria-label="On a ₹250 delivery order, Zomato or Swiggy leave you about ₹187 after keeping about 25%. Your new partner leaves you about ₹237 after keeping 5%.">
+          <p class="payout-title">On a ₹250 delivery order, you get</p>
+          <div class="bar-row">
+            <p class="bar-label"><span>Zomato or Swiggy</span><span class="amt">₹187</span></p>
+            <div class="bar"><i style="width:75%"></i></div>
+            <p class="bar-note">They keep about 25%</p>
+          </div>
+          <div class="bar-row yours">
+            <p class="bar-label"><span>Your new partner</span><span class="amt">₹237</span></p>
+            <div class="bar"><i style="width:95%"></i></div>
+            <p class="bar-note">Keeps 5%</p>
+          </div>
+        </div>
+        <p class="tag">₹50 more on every order</p>
+      </div>
+      <div class="v-side">
+        <ul class="points">
+          <li><span>Your partner keeps 5%. Zomato and Swiggy keep about a quarter.</span></li>
+          <li><span>Your partner doesn't need to be famous: your website, Google and the QR code at your counter bring the customers.</span></li>
+          <li><span>We set this up once we've checked how your partner takes orders.</span></li>
+        </ul>
+        <div class="mini">
+          <div class="q">
+            <p class="q-text" id="partner-q">Try it: delivery orders a day through your website</p>
+            <div class="stepper" role="group" aria-labelledby="partner-q"><button type="button" data-step="partnerOrders" data-dir="-1" aria-label="Fewer delivery orders">−</button><output id="partnerOrders-out" aria-live="polite">5</output><button type="button" data-step="partnerOrders" data-dir="1" aria-label="More delivery orders">+</button></div>
+          </div>
+          <p class="mini-out up" id="partner-result" aria-live="polite">You keep about <strong>₹7,500</strong> more a month than with Zomato or Swiggy.</p>
+          <p class="note">Counts ₹250 orders, about 25% kept by Zomato or Swiggy (commission, GST and fees) and the 5% your partner charges, as you told us. We'll confirm your partner's fees.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="faq-title">
+  <div class="wrap">
+    <h2 id="faq-title">Questions you may have</h2>
+    <dl class="faq">
+      <div><dt>My shop is small. Do I need a website?</dt><dd>About 980 people have rated you on Justdial. People already look for you online. The website makes sure they find your own page.</dd></div>
+      <div><dt>I don't know computers.</dt><dd>You don't need to. Orders come on WhatsApp. For any change, send me a message.</dd></div>
+      <div><dt>I already have Zomato and Swiggy.</dt><dd>Keep them. The website brings what they don't: pickup orders, office orders and new customers from Google. Next, its delivery orders can go to your new low-commission partner.</dd></div>
+      <div><dt>Do you take a cut from my orders?</dt><dd>No. You pay once for the website, and once a year for your website name. Every order is fully yours.</dd></div>
+      <div><dt>Do I pay for hosting?</dt><dd>No, there are no hosting charges. Changes and upgrades are done when you need them, priced by the work.</dd></div>
+      <div><dt>What if nobody opens it?</dt><dd>We put it where people already look: your Google Maps page, a QR code at the counter, your parcel bags and your WhatsApp status.</dd></div>
+      <div><dt>How soon can it go live?</dt><dd>It is already built. Once I have the details at the end of this page, it goes live in a few days.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="next-title">
+  <div class="wrap">
+    <h2 id="next-title">More you can add later</h2>
+    <p class="lead">Extras that bring more orders. Each one only if you want it.</p>
+    <ul class="points extras">
+      <li><span><strong>Office packs for HITEC City.</strong> Fixed boxes for 10, 25 or 50 people at a set price, with a proper bill. Easy for an office to say yes, every week.</span></li>
+      <li><span><strong>Google Maps for both shops.</strong> Your HITEC City shop on the map, the same timings everywhere, new photos, and a QR code that asks customers for a review.</span></li>
+      <li><span><strong>WhatsApp Business, set up properly.</strong> Your menu inside WhatsApp, an auto-reply with your timings, and quick replies like "Order received, ready in 15 minutes".</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" aria-label="Your package">
+  <div class="wrap">
+    <details class="package">
+      <summary>Your package</summary>
+      <div class="inner">
+        <dl class="price-rows">
+          <div><dt>Your website<small>Menu with photos, online orders, the office form, the dabeli video, both shops on the map, the report page, and a QR code for your counter.</small></dt><dd>₹12,000<small class="note" style="display:block">one time</small></dd></div>
+          <div><dt>Kept online and looked after<small>Changes and upgrades whenever you need them.</small></dt><dd>No hosting charges</dd></div>
+          <div><dt>Your own name: vithuvadapav.in<small>Booked in your shop's name, renewed every year.</small></dt><dd>₹1,500 a year</dd></div>
+          <div><dt>Extras for later<small>Office packs, Google Maps for both shops and WhatsApp Business, only if you want them.</small></dt><dd>Priced separately</dd></div>
+        </dl>
+        <p class="payback" id="payback" aria-live="polite"></p>
+        <p class="note">No monthly fee for the website, and no cut from your orders.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="band yellow" aria-labelledby="ask-title">
+  <div class="wrap">
+    <h2 id="ask-title">To go live, I need from you</h2>
+    <ul class="ask">
+      <li>The WhatsApp number where each shop takes orders</li>
+      <li>Opening hours for Kondapur and HITEC City</li>
+      <li>Your FSSAI licence number (it is shown on the website)</li>
+      <li>Access to your Google Maps page, or a yes to make one</li>
+      <li>Your choice of name: vithuvadapav.in or vithuvadapav.com</li>
+      <li>A clear photo of your Zomato award certificate</li>
+      <li>Your OK on the dish photos and the dabeli video</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="band sources" aria-labelledby="src-title">
+  <div class="wrap">
+    <h2 id="src-title">Where the facts come from</h2>
+    <ul>
+      <li>Ratings and listings: web search on 29 November 2026 (<a href="https://www.zomato.com/hyderabad/vithu-vada-pav-kondapur" target="_blank" rel="noopener">Zomato</a>, <a href="https://www.justdial.com/Hyderabad/Vithu-Vada-Pav-Kondapur/040PXX40-XX40-190718194011-M2L3_BZDET/reviews" target="_blank" rel="noopener">Justdial</a>, <a href="https://deccanherald.com/brandspot/featured/10-best-places-to-eat-vada-pav-in-hyderabad-3115980" target="_blank" rel="noopener">Deccan Herald</a>)</li>
+      <li>Website names: checked with the .in and .com registries on 29 November 2026</li>
+      <li>What Zomato and Swiggy keep: a commission of 8 to 28%, plus GST on it and payment fees (<a href="https://www.theweek.in/news/biz-tech/2026/07/30/wont-take-orders-anymore-why-bengaluru-restaurants-are-threatening-to-boycott-zomato-swiggy.amp.html" target="_blank" rel="noopener">The Week, 30 July 2026</a>). The partner's 5% is as the owner told us.</li>
+      <li>The search, the order choice, the office order slip, the chat, the report page and the delivery payout bars are examples drawn for this page; the report numbers are made up. Food photos and the dabeli video on the website are AI-made illustrations of Vithu's dishes.</li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const DAYS = 30;
+  const PRICE = 12000;    // the website price (Anoj, 1 Dec)
+  const NAME = 1500;      // the website name, a year
+  const ORDER = 250;      // a delivery order
+  const APP_CUT = 25;     // what Zomato or Swiggy keep, with GST and fees, in %
+  const PARTNER_CUT = 5;  // what the new delivery partner keeps, as the owner told Anoj, in %
+  const money = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
+  const rs = (n) => `₹${money.format(Math.round(Math.abs(n)))}`;
+
+  // Each number the owner can change: start, lowest, highest, step, shown in rupees or not
+  const state = {
+    cust: { v: 5, min: 0, max: 60, step: 1 },
+    spend: { v: 120, min: 40, max: 600, step: 10, unit: 'rs' },
+    office: { v: 3, min: 0, max: 30, step: 1 },
+    officeValue: { v: 2800, min: 600, max: 20000, step: 200, unit: 'rs' },
+    partnerOrders: { v: 5, min: 0, max: 60, step: 1 },
+  };
+  const chip = { keep: 40 };
+  const payback = document.getElementById('payback');
+  const $ = (id) => document.getElementById(id);
+
+  function render() {
+    for (const [id, s] of Object.entries(state)) {
+      $(`${id}-out`).textContent = s.unit === 'rs' ? rs(s.v) : String(s.v);
+      for (const b of document.querySelectorAll(`[data-step="${id}"]`)) {
+        b.disabled = Number(b.dataset.dir) < 0 ? s.v <= s.min : s.v >= s.max;
+      }
+    }
+    const v = Object.fromEntries(Object.entries(state).map(([id, s]) => [id, s.v]));
+
+    // What the website brings: extra customers and office orders, and the share of each ₹100 the owner keeps
+    const custSales = v.cust * v.spend * DAYS;
+    const officeSales = v.office * v.officeValue;
+    const sales = custSales + officeSales;
+    const profit = sales * chip.keep / 100;
+    const out = { sales, custSales, officeSales, profit, profitYear: profit * 12 };
+    for (const node of document.querySelectorAll('[data-out]')) node.textContent = rs(out[node.dataset.out]);
+
+    // Delivery through the new partner: what the owner keeps over the same orders on Zomato or Swiggy
+    const partnerMonth = v.partnerOrders * DAYS * ORDER * (APP_CUT - PARTNER_CUT) / 100;
+    $('partner-result').innerHTML = `You keep about <strong>${rs(partnerMonth)}</strong> more a month than with Zomato or Swiggy.`;
+
+    // The package: even at the top of the price, how soon the website pays for itself
+    if (profit > 0) {
+      const days = Math.ceil((PRICE + NAME) / (profit / DAYS));
+      const months = days >= 60 ? ` (about ${Math.round(days / DAYS)} months)` : '';
+      payback.textContent = `At ₹12,000, the website and its first year's name pay for themselves in about ${days} days${months} on your numbers above. After that, it is extra money every month.`;
+    } else {
+      payback.textContent = 'Add a few customers above to see how soon it pays for itself.';
+    }
+  }
+
+  for (const b of document.querySelectorAll('[data-step]')) {
+    b.addEventListener('click', () => {
+      const s = state[b.dataset.step];
+      s.v = Math.min(s.max, Math.max(s.min, s.v + Number(b.dataset.dir) * s.step));
+      render();
+    });
+  }
+  for (const name of Object.keys(chip)) {
+    for (const r of document.querySelectorAll(`input[name="${name}"]`)) {
+      r.addEventListener('change', () => { chip[name] = Number(r.value); render(); });
+    }
+  }
+  render();
+})();
+</script>
